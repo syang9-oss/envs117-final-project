@@ -126,6 +126,7 @@
 <script src="dataset_2_15.js"></script>
 <script src="dataset_2_16.js"></script>
 <script src="dataset_2_17.js"></script>
+<style>html,body{height:100%;margin:0}.folium-map{height:100vh!important;min-height:550px}.leaflet-tile-pane{filter:grayscale(1);opacity:.52}.leaflet-control-layers{font:14px/1.5 system-ui,sans-serif;padding:12px!important;max-width:300px;border-radius:8px!important;box-shadow:0 2px 12px #0002!important}.readable-legend{background:#fff;border:1px solid #d1d5db;border-radius:8px;box-shadow:0 2px 12px #0002;padding:15px 17px;max-width:285px;font:14px/1.5 system-ui,sans-serif;color:#1f2937}.readable-legend h2{font-size:15px;margin:0 0 3px;font-weight:700}.legend-unit{font-size:12px;color:#4b5563;margin-bottom:10px}.legend-row{display:flex;gap:10px;align-items:center;margin:5px 0}.legend-swatch{width:23px;height:15px;border:1px solid #9ca3af;flex:none}.legend-hint{font-size:12px;color:#4b5563;border-top:1px solid #e5e7eb;margin-top:10px;padding-top:8px}.foliumtooltip{font:13px/1.5 system-ui,sans-serif!important}@media(max-width:600px){.readable-legend{font-size:12px;max-width:220px;padding:10px}.leaflet-control-layers{font-size:12px;max-width:235px}}</style>
 </head>
 <body>
     
@@ -631,5 +632,24 @@
             ).addTo(map_7e17bd3b83fe39ff1b0fd997c0c8bdee);
 
         
+</script>
+<script>
+// Presentation improvements only: original geometry, values, and class membership are preserved.
+(function(){
+const map=map_7e17bd3b83fe39ff1b0fd997c0c8bdee; const specifications=[{"variable": "geo_json_0af9a880db367eed5297795d5fc98972", "field": "station_count", "label": "Charging station records", "unit": "Records per census tract", "colors": {"#ffffcc": "#c6dbef", "#fed976": "#83b5d7", "#fd8d3c": "#4292c6", "#e31a1c": "#1764a0", "#800026": "#08306b"}, "ranges": [{"color": "#c6dbef", "min": 1.0, "max": 6.0}, {"color": "#83b5d7", "min": 7.0, "max": 24.0}, {"color": "#4292c6", "min": 26.0, "max": 53.0}, {"color": "#1764a0", "min": 58.0, "max": 83.0}, {"color": "#08306b", "min": 203.0, "max": 275.0}], "zero": true}, {"variable": "geo_json_ecc0398224e75e8b13e1dabff6e66725", "field": "stations_per_10k", "label": "Charging station records per 10,000 residents", "unit": "Records per 10,000 residents", "colors": {"#f7f4f9": "#ddd6ee", "#d4b9da": "#b3a1d0", "#df65b0": "#8971b4", "#ce1256": "#63448e", "#67001f": "#3f1d66"}, "ranges": [{"color": "#ddd6ee", "min": 1.0235414534288638, "max": 14.867677668748142}, {"color": "#b3a1d0", "min": 15.216068167985393, "max": 55.98175409496164}, {"color": "#8971b4", "min": 60.4932526756631, "max": 147.76839565741858}, {"color": "#63448e", "min": 155.59293523969723, "max": 311.28404669260703}, {"color": "#3f1d66", "min": 414.969065942357, "max": 478.20965842167254}], "zero": true}]; const layers=[geo_json_0af9a880db367eed5297795d5fc98972,geo_json_ecc0398224e75e8b13e1dabff6e66725]; const points=geo_json_1cffe1d6dbc44c71852825ed3ad6e72d;
+color_map_624e60867018ce6cead11e70fdb10cb9.legend.remove();
+color_map_7e7008a26b982eee1279942a92d50981.legend.remove();
+layer_control_18b20bd5df19b42b16587243a68fd315.remove();
+const zeroColor='#e5e7eb', missingColor='#fff7d6';
+specifications.forEach((spec,i)=>{const layer=layers[i];layer.setStyle(feature=>{const value=feature.properties[spec.field];let fill=(value===null||value===undefined)?missingColor:((spec.zero&&value===0)?zeroColor:spec.colors[feature.properties.__folium_color]);return {fillColor:fill||missingColor,color:'#ffffff',weight:.65,opacity:1,fillOpacity:.9};});layer.eachLayer(part=>{part.on('mouseover',()=>part.setStyle({weight:2,color:'#202a35',fillOpacity:1}));part.on('mouseout',()=>layer.resetStyle(part));});});
+points.setStyle({color:'#ffffff',weight:.6,fillColor:'#252c36',fillOpacity:.85,radius:2.8});
+const themes={};specifications.forEach((s,i)=>themes[s.label]=layers[i]);
+layers.forEach((layer,i)=>{if(i===0){if(!map.hasLayer(layer))layer.addTo(map);}else if(map.hasLayer(layer))map.removeLayer(layer);});if(map.hasLayer(points))map.removeLayer(points);
+L.control.layers(themes,{'Charging station locations':points},{position:'topright',collapsed:false}).addTo(map);
+const legend=L.control({position:'bottomright'});legend.onAdd=function(){const box=L.DomUtil.create('section','readable-legend');box.setAttribute('aria-label','Map legend');L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);this.box=box;return box;};legend.addTo(map);
+function format(value,field){if(field==='median_income')return '$'+Math.round(value).toLocaleString('en-US');if(field==='station_count')return Math.round(value).toLocaleString('en-US');return value.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});}
+function updateLegend(index){const s=specifications[index];let rows='';if(s.zero)rows+='<div class="legend-row"><span class="legend-swatch" style="background:'+zeroColor+'"></span>0 — no station records</div>';s.ranges.forEach(r=>{const label=format(r.min,s.field)+' – '+format(r.max,s.field);rows+='<div class="legend-row"><span class="legend-swatch" style="background:'+r.color+'"></span>'+label+'</div>';});if(layers[index].getLayers().some(l=>l.feature.properties[s.field]===null))rows+='<div class="legend-row"><span class="legend-swatch" style="background:'+missingColor+'"></span>No data</div>';legend.box.innerHTML='<h2>'+s.label+'</h2><div class="legend-unit">'+s.unit+' · lighter = lower, darker = higher</div>'+rows+'<div class="legend-hint">Class ranges show observed values'+(s.field==='station_count'||s.field==='median_income'?'':', rounded to 2 decimals')+'.<br>● Dark dots = station locations (optional).<br>Choose one thematic layer above; hover over a tract for details.</div>'; }
+map.on('baselayerchange',event=>{const index=layers.indexOf(event.layer);if(index>=0)updateLegend(index);});updateLegend(0);
+})();
 </script>
 </html>

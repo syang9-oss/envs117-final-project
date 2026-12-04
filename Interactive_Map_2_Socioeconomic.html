@@ -144,6 +144,7 @@
 <script src="dataset_2_15.js"></script>
 <script src="dataset_2_16.js"></script>
 <script src="dataset_2_17.js"></script>
+<style>html,body{height:100%;margin:0}.folium-map{height:100vh!important;min-height:550px}.leaflet-tile-pane{filter:grayscale(1);opacity:.52}.leaflet-control-layers{font:14px/1.5 system-ui,sans-serif;padding:12px!important;max-width:300px;border-radius:8px!important;box-shadow:0 2px 12px #0002!important}.readable-legend{background:#fff;border:1px solid #d1d5db;border-radius:8px;box-shadow:0 2px 12px #0002;padding:15px 17px;max-width:285px;font:14px/1.5 system-ui,sans-serif;color:#1f2937}.readable-legend h2{font-size:15px;margin:0 0 3px;font-weight:700}.legend-unit{font-size:12px;color:#4b5563;margin-bottom:10px}.legend-row{display:flex;gap:10px;align-items:center;margin:5px 0}.legend-swatch{width:23px;height:15px;border:1px solid #9ca3af;flex:none}.legend-hint{font-size:12px;color:#4b5563;border-top:1px solid #e5e7eb;margin-top:10px;padding-top:8px}.foliumtooltip{font:13px/1.5 system-ui,sans-serif!important}@media(max-width:600px){.readable-legend{font-size:12px;max-width:220px;padding:10px}.leaflet-control-layers{font-size:12px;max-width:235px}}</style>
 </head>
 <body>
     
@@ -818,5 +819,25 @@
             ).addTo(map_ac0ec0e6dc899512c8695d67ba0da9ca);
 
         
+</script>
+<script>
+// Presentation improvements only: original geometry, values, and class membership are preserved.
+(function(){
+const map=map_ac0ec0e6dc899512c8695d67ba0da9ca; const specifications=[{"variable": "geo_json_22341d6a59155ed08e40bfe03f56f422", "field": "median_income", "label": "Median household income", "unit": "Household income ($)", "colors": {"#f7fbff": "#c6dbef", "#c6dbef": "#83b5d7", "#6baed6": "#4292c6", "#2171b5": "#1764a0", "#08306b": "#08306b"}, "ranges": [{"color": "#c6dbef", "min": 12908.0, "max": 94495.0}, {"color": "#83b5d7", "min": 94736.0, "max": 122222.0}, {"color": "#4292c6", "min": 122353.0, "max": 155568.0}, {"color": "#1764a0", "min": 155718.0, "max": 197853.0}, {"color": "#08306b", "min": 198012.0, "max": 250000.0}], "zero": false}, {"variable": "geo_json_ebc3a3042a893a78c7ef1a4163b2555d", "field": "renter_share", "label": "Renter share", "unit": "Renter-occupied housing units (%)", "colors": {"#f7fcf5": "#ccece6", "#c7e9c0": "#8fd0c3", "#74c476": "#4cae9d", "#238b45": "#168373", "#00441b": "#005b50"}, "ranges": [{"color": "#ccece6", "min": 0.0, "max": 19.278996865203762}, {"color": "#8fd0c3", "min": 19.35483870967742, "max": 32.5895875591616}, {"color": "#4cae9d", "min": 32.643884892086334, "max": 47.72891131939437}, {"color": "#168373", "min": 47.780126849894295, "max": 67.4110835401158}, {"color": "#005b50", "min": 67.45923913043478, "max": 100.0}], "zero": false}, {"variable": "geo_json_1e2b7ebe9f2139259b04ebd590735187", "field": "bachelor_plus_pct", "label": "Bachelor’s degree or higher", "unit": "Residents aged 25+ (%)", "colors": {"#fff5eb": "#ddd6ee", "#fdd0a2": "#b3a1d0", "#fd8d3c": "#8971b4", "#d94801": "#63448e", "#7f2704": "#3f1d66"}, "ranges": [{"color": "#ddd6ee", "min": 0.0, "max": 29.314093694406008}, {"color": "#b3a1d0", "min": 29.320492241840558, "max": 45.15001456452083}, {"color": "#8971b4", "min": 45.24304113003739, "max": 58.957926999164116}, {"color": "#63448e", "min": 58.965830057453886, "max": 73.22738386308069}, {"color": "#3f1d66", "min": 73.25335215243473, "max": 96.9439728353141}], "zero": false}]; const layers=[geo_json_22341d6a59155ed08e40bfe03f56f422,geo_json_ebc3a3042a893a78c7ef1a4163b2555d,geo_json_1e2b7ebe9f2139259b04ebd590735187]; const points=geo_json_76b4dfba14d463b19dfeb2050d754992;
+color_map_45512e4da8152b04fced4cb81aa4604a.legend.remove();
+color_map_4e98f0125cfdade144b1bb9456642f01.legend.remove();
+color_map_dc1aeb9e33877907415fed00617de6b1.legend.remove();
+layer_control_927e7e00c613c2bda393ce4edbf7f7ba.remove();
+const zeroColor='#e5e7eb', missingColor='#fff7d6';
+specifications.forEach((spec,i)=>{const layer=layers[i];layer.setStyle(feature=>{const value=feature.properties[spec.field];let fill=(value===null||value===undefined)?missingColor:((spec.zero&&value===0)?zeroColor:spec.colors[feature.properties.__folium_color]);return {fillColor:fill||missingColor,color:'#ffffff',weight:.65,opacity:1,fillOpacity:.9};});layer.eachLayer(part=>{part.on('mouseover',()=>part.setStyle({weight:2,color:'#202a35',fillOpacity:1}));part.on('mouseout',()=>layer.resetStyle(part));});});
+points.setStyle({color:'#ffffff',weight:.6,fillColor:'#252c36',fillOpacity:.85,radius:2.8});
+const themes={};specifications.forEach((s,i)=>themes[s.label]=layers[i]);
+layers.forEach((layer,i)=>{if(i===0){if(!map.hasLayer(layer))layer.addTo(map);}else if(map.hasLayer(layer))map.removeLayer(layer);});if(map.hasLayer(points))map.removeLayer(points);
+L.control.layers(themes,{'Charging station locations':points},{position:'topright',collapsed:false}).addTo(map);
+const legend=L.control({position:'bottomright'});legend.onAdd=function(){const box=L.DomUtil.create('section','readable-legend');box.setAttribute('aria-label','Map legend');L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);this.box=box;return box;};legend.addTo(map);
+function format(value,field){if(field==='median_income')return '$'+Math.round(value).toLocaleString('en-US');if(field==='station_count')return Math.round(value).toLocaleString('en-US');return value.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});}
+function updateLegend(index){const s=specifications[index];let rows='';if(s.zero)rows+='<div class="legend-row"><span class="legend-swatch" style="background:'+zeroColor+'"></span>0 — no station records</div>';s.ranges.forEach(r=>{const label=format(r.min,s.field)+' – '+format(r.max,s.field);rows+='<div class="legend-row"><span class="legend-swatch" style="background:'+r.color+'"></span>'+label+'</div>';});if(layers[index].getLayers().some(l=>l.feature.properties[s.field]===null))rows+='<div class="legend-row"><span class="legend-swatch" style="background:'+missingColor+'"></span>No data</div>';legend.box.innerHTML='<h2>'+s.label+'</h2><div class="legend-unit">'+s.unit+' · lighter = lower, darker = higher</div>'+rows+'<div class="legend-hint">Class ranges show observed values'+(s.field==='station_count'||s.field==='median_income'?'':', rounded to 2 decimals')+'.<br>● Dark dots = station locations (optional).<br>Choose one thematic layer above; hover over a tract for details.</div>'; }
+map.on('baselayerchange',event=>{const index=layers.indexOf(event.layer);if(index>=0)updateLegend(index);});updateLegend(0);
+})();
 </script>
 </html>

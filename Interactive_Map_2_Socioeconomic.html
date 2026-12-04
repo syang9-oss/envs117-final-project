@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socioeconomic Characteristics | Emma Yang</title>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ac0ec0e6dc899512c8695d67ba0da9ca {
+                    position: relative;
+                    width: 100.0%;
+                    height: 550.0px;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+<script src="dataset_0_0.js"></script>
+<script src="dataset_0_1.js"></script>
+<script src="dataset_0_2.js"></script>
+<script src="dataset_0_3.js"></script>
+<script src="dataset_0_4.js"></script>
+<script src="dataset_0_5.js"></script>
+<script src="dataset_3_properties.js"></script>
+<script src="dataset_4_properties.js"></script>
+<script src="dataset_5_properties.js"></script>
+<script src="dataset_2_0.js"></script>
+<script src="dataset_2_1.js"></script>
+<script src="dataset_2_2.js"></script>
+<script src="dataset_2_3.js"></script>
+<script src="dataset_2_4.js"></script>
+<script src="dataset_2_5.js"></script>
+<script src="dataset_2_6.js"></script>
+<script src="dataset_2_7.js"></script>
+<script src="dataset_2_8.js"></script>
+<script src="dataset_2_9.js"></script>
+<script src="dataset_2_10.js"></script>
+<script src="dataset_2_11.js"></script>
+<script src="dataset_2_12.js"></script>
+<script src="dataset_2_13.js"></script>
+<script src="dataset_2_14.js"></script>
+<script src="dataset_2_15.js"></script>
+<script src="dataset_2_16.js"></script>
+<script src="dataset_2_17.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_ac0ec0e6dc899512c8695d67ba0da9ca" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ac0ec0e6dc899512c8695d67ba0da9ca = L.map(
+                "map_ac0ec0e6dc899512c8695d67ba0da9ca",
+                {
+                    center: [37.75, -122.15],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_ac0ec0e6dc899512c8695d67ba0da9ca);
+
+            
+
+        
+    
+            var tile_layer_0905c36cb2cee29030d01b854a840fc4 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0905c36cb2cee29030d01b854a840fc4.addTo(map_ac0ec0e6dc899512c8695d67ba0da9ca);
+        
+    
+        function geo_json_22341d6a59155ed08e40bfe03f56f422_styler(feature) {
+            switch(feature.id) {
+                case "0": case "3": case "13": case "14": case "26": case "27": case "28": case "29": case "31": case "32": case "33": case "39": case "41": case "43": case "49": case "50": case "52": case "62": case "77": case "78": case "80": case "81": case "82": case "84": case "87": case "89": case "95": case "103": case "110": case "111": case "112": case "113": case "159": case "160": case "186": case "194": case "203": case "207": case "208": case "210": case "211": case "212": case "214": case "215": case "216": case "219": case "221": case "229": case "234": case "235": case "237": case "244": case "247": case "250": case "264": case "265": case "266": case "267": case "271": case "273": case "282": case "289": case "293": case "306": case "312": case "385": case "386": case "395": case "398": case "423": case "432": case "447": case "449": case "458": case "477": case "479": case "506": case "507": case "508": case "512": case "515": case "517": case "540": case "541": case "545": case "567": case "576": case "585": case "587": case "589": case "590": case "595": case "596": case "601": case "604": case "605": case "607": case "618": case "627": case "639": case "657": case "658": case "660": case "670": case "671": case "686": case "688": case "690": case "694": case "697": case "724": case "726": case "733": case "746": case "757": case "770": case "771": case "779": case "788": case "799": case "819": case "820": case "823": case "827": case "845": case "853": case "861": case "862": case "868": case "876": case "877": case "888": case "898": case "925": case "927": case "928": case "932": case "938": case "939": case "941": case "943": case "945": case "946": case "949": case "954": case "955": case "956": case "978": case "980": case "981": case "982": case "986": case "987": case "988": case "993": case "999": case "1001": case "1002": case "1013": case "1016": case "1017": case "1018": case "1020": case "1023": case "1024": case "1028": case "1031": case "1040": case "1044": case "1045": case "1050": case "1054": case "1058": case "1063": case "1064": case "1070": case "1071": case "1073": case "1074": case "1075": case "1076": case "1087": case "1088": case "1089": case "1090": case "1094": case "1096": case "1098": case "1105": case "1106": case "1107": case "1108": case "1110": case "1118": case "1122": case "1139": case "1147": case "1149": case "1151": case "1152": case "1157": case "1160": case "1161": case "1162": case "1169": case "1174": case "1178": case "1180": case "1187": case "1189": case "1192": case "1193": case "1194": case "1195": case "1197": case "1199": case "1201": case "1202": case "1204": case "1208": case "1209": case "1210": case "1215": case "1218": case "1221": case "1226": case "1233": case "1236": case "1237": case "1239": case "1249": case "1250": case "1257": case "1260": case "1261": case "1266": case "1267": case "1268": case "1270": case "1276": case "1278": case "1281": case "1282": case "1284": case "1285": case "1286": case "1287": case "1290": case "1292": case "1294": case "1295": case "1296": case "1302": case "1311": case "1315": case "1321": case "1322": case "1324": case "1325": case "1330": case "1337": case "1338": case "1339": case "1342": case "1343": case "1345": case "1348": case "1353": case "1354": case "1363": case "1364": case "1368": case "1371": case "1382": case "1386": case "1392": case "1397": case "1398": case "1402": case "1406": case "1407": case "1418": case "1428": case "1430": case "1431": case "1433": case "1439": case "1440": case "1446": case "1447": case "1448": case "1449": case "1454": case "1465": case "1475": case "1476": case "1477": case "1497": case "1498": case "1499": case "1500": case "1509": case "1511": case "1512": case "1537": case "1540": case "1541": case "1551": case "1557": case "1564": case "1565": case "1571": case "1585": case "1586": case "1588": case "1589": case "1594": case "1597": case "1602": case "1603": case "1604": case "1606": case "1609": case "1638": case "1648": case "1649": case "1650": case "1652": case "1653": case "1654": case "1664": case "1670": case "1675": case "1677": case "1678": case "1684": case "1685": case "1691": case "1692": case "1693": case "1694": case "1696": case "1698": case "1699": case "1701": case "1708": case "1726": case "1742": case "1743": case "1749": 
+                    return {"color": "#08306b", "fillColor": "#08306b", "fillOpacity": 0.5, "weight": 2};
+                case "1": case "2": case "4": case "6": case "11": case "15": case "18": case "25": case "30": case "34": case "36": case "37": case "45": case "46": case "48": case "51": case "58": case "61": case "79": case "83": case "85": case "88": case "91": case "123": case "125": case "135": case "139": case "152": case "158": case "162": case "167": case "181": case "184": case "185": case "189": case "192": case "193": case "202": case "204": case "205": case "206": case "209": case "217": case "220": case "222": case "223": case "225": case "236": case "240": case "241": case "242": case "243": case "245": case "248": case "249": case "251": case "257": case "260": case "269": case "276": case "283": case "284": case "287": case "290": case "292": case "297": case "298": case "300": case "301": case "307": case "319": case "332": case "333": case "334": case "347": case "368": case "370": case "379": case "381": case "389": case "394": case "396": case "397": case "413": case "420": case "441": case "443": case "453": case "454": case "457": case "463": case "464": case "478": case "502": case "514": case "516": case "520": case "530": case "537": case "538": case "543": case "552": case "558": case "560": case "566": case "568": case "570": case "574": case "577": case "584": case "586": case "592": case "593": case "594": case "602": case "606": case "611": case "613": case "617": case "620": case "621": case "623": case "625": case "626": case "628": case "629": case "630": case "634": case "637": case "641": case "647": case "649": case "650": case "653": case "659": case "676": case "680": case "691": case "693": case "696": case "699": case "701": case "702": case "723": case "727": case "728": case "730": case "732": case "734": case "743": case "755": case "756": case "782": case "783": case "784": case "790": case "792": case "795": case "797": case "806": case "814": case "818": case "824": case "825": case "826": case "830": case "832": case "834": case "837": case "847": case "849": case "866": case "867": case "878": case "879": case "889": case "890": case "891": case "892": case "895": case "899": case "913": case "924": case "930": case "931": case "933": case "934": case "935": case "951": case "963": case "965": case "979": case "992": case "1000": case "1012": case "1021": case "1025": case "1042": case "1052": case "1053": case "1056": case "1062": case "1067": case "1068": case "1077": case "1078": case "1079": case "1081": case "1082": case "1083": case "1085": case "1086": case "1091": case "1092": case "1093": case "1095": case "1100": case "1114": case "1116": case "1120": case "1121": case "1123": case "1124": case "1127": case "1138": case "1140": case "1144": case "1165": case "1166": case "1167": case "1175": case "1179": case "1188": case "1196": case "1205": case "1207": case "1211": case "1212": case "1219": case "1220": case "1227": case "1232": case "1235": case "1241": case "1243": case "1244": case "1245": case "1248": case "1254": case "1256": case "1264": case "1265": case "1269": case "1279": case "1289": case "1291": case "1293": case "1301": case "1303": case "1313": case "1314": case "1318": case "1319": case "1327": case "1334": case "1340": case "1341": case "1344": case "1346": case "1347": case "1350": case "1351": case "1352": case "1355": case "1359": case "1361": case "1362": case "1376": case "1378": case "1380": case "1387": case "1388": case "1391": case "1394": case "1412": case "1413": case "1415": case "1422": case "1425": case "1429": case "1432": case "1435": case "1437": case "1441": case "1443": case "1450": case "1458": case "1479": case "1481": case "1482": case "1490": case "1501": case "1503": case "1514": case "1522": case "1526": case "1527": case "1536": case "1542": case "1545": case "1553": case "1569": case "1580": case "1591": case "1593": case "1599": case "1600": case "1601": case "1605": case "1607": case "1608": case "1610": case "1611": case "1612": case "1617": case "1622": case "1635": case "1641": case "1656": case "1659": case "1661": case "1662": case "1665": case "1668": case "1676": case "1681": case "1688": case "1690": case "1695": case "1702": case "1722": case "1724": case "1727": case "1735": case "1736": case "1740": case "1746": case "1747": case "1748": 
+                    return {"color": "#2171b5", "fillColor": "#2171b5", "fillOpacity": 0.5, "weight": 2};
+                case "5": case "23": case "55": case "57": case "63": case "64": case "69": case "70": case "71": case "72": case "73": case "74": case "92": case "94": case "99": case "104": case "105": case "114": case "115": case "116": case "117": case "118": case "122": case "126": case "127": case "130": case "131": case "133": case "136": case "137": case "138": case "149": case "150": case "153": case "154": case "164": case "165": case "166": case "169": case "170": case "171": case "172": case "173": case "174": case "177": case "187": case "191": case "196": case "197": case "198": case "201": case "227": case "252": case "255": case "256": case "261": case "262": case "263": case "268": case "277": case "278": case "285": case "286": case "303": case "304": case "311": case "315": case "317": case "320": case "323": case "335": case "336": case "341": case "345": case "351": case "357": case "359": case "360": case "361": case "374": case "380": case "388": case "390": case "392": case "393": case "401": case "403": case "404": case "406": case "414": case "417": case "422": case "425": case "426": case "431": case "435": case "438": case "448": case "459": case "460": case "461": case "467": case "469": case "475": case "480": case "483": case "484": case "485": case "487": case "488": case "489": case "490": case "491": case "492": case "495": case "496": case "497": case "498": case "499": case "500": case "504": case "511": case "523": case "524": case "525": case "526": case "527": case "528": case "529": case "531": case "532": case "535": case "546": case "547": case "548": case "550": case "551": case "553": case "554": case "555": case "569": case "578": case "582": case "598": case "608": case "615": case "645": case "646": case "661": case "664": case "669": case "674": case "687": case "692": case "695": case "703": case "706": case "707": case "708": case "711": case "714": case "715": case "716": case "717": case "719": case "737": case "739": case "745": case "751": case "759": case "760": case "761": case "766": case "767": case "775": case "786": case "793": case "801": case "802": case "812": case "817": case "839": case "841": case "844": case "846": case "850": case "855": case "857": case "858": case "859": case "860": case "865": case "874": case "875": case "881": case "882": case "883": case "885": case "886": case "887": case "894": case "902": case "903": case "905": case "907": case "908": case "909": case "910": case "921": case "923": case "959": case "964": case "968": case "969": case "972": case "973": case "974": case "996": case "998": case "1007": case "1015": case "1019": case "1026": case "1027": case "1030": case "1033": case "1039": case "1046": case "1047": case "1048": case "1049": case "1057": case "1080": case "1101": case "1102": case "1103": case "1115": case "1117": case "1125": case "1130": case "1131": case "1132": case "1133": case "1143": case "1163": case "1164": case "1177": case "1181": case "1191": case "1200": case "1206": case "1216": case "1225": case "1252": case "1271": case "1272": case "1274": case "1280": case "1297": case "1308": case "1309": case "1317": case "1331": case "1366": case "1372": case "1383": case "1384": case "1395": case "1396": case "1399": case "1401": case "1414": case "1417": case "1421": case "1423": case "1424": case "1426": case "1434": case "1438": case "1452": case "1453": case "1456": case "1459": case "1462": case "1468": case "1471": case "1472": case "1478": case "1485": case "1486": case "1487": case "1488": case "1504": case "1505": case "1507": case "1515": case "1517": case "1523": case "1532": case "1533": case "1535": case "1538": case "1544": case "1548": case "1549": case "1556": case "1559": case "1560": case "1568": case "1574": case "1576": case "1578": case "1579": case "1582": case "1583": case "1584": case "1615": case "1616": case "1620": case "1621": case "1623": case "1629": case "1631": case "1632": case "1634": case "1640": case "1667": case "1671": case "1686": case "1706": case "1707": case "1709": case "1716": case "1717": case "1718": case "1719": case "1720": case "1730": case "1731": case "1733": case "1734": case "1739": case "1741": case "1744": case "1745": case "1751": case "1755": case "1756": case "1758": case "1759": 
+                    return {"color": "#f7fbff", "fillColor": "#f7fbff", "fillOpacity": 0.5, "weight": 2};
+                case "7": case "12": case "16": case "19": case "20": case "22": case "24": case "35": case "38": case "40": case "42": case "59": case "60": case "66": case "67": case "68": case "76": case "97": case "100": case "102": case "107": case "109": case "132": case "141": case "146": case "148": case "155": case "157": case "176": case "183": case "199": case "200": case "213": case "224": case "230": case "231": case "232": case "233": case "239": case "272": case "275": case "291": case "294": case "296": case "299": case "302": case "305": case "310": case "322": case "324": case "326": case "327": case "328": case "330": case "331": case "338": case "339": case "348": case "349": case "350": case "353": case "356": case "363": case "367": case "373": case "377": case "378": case "387": case "391": case "402": case "405": case "409": case "410": case "411": case "418": case "421": case "424": case "428": case "429": case "433": case "437": case "442": case "444": case "445": case "446": case "450": case "451": case "455": case "462": case "465": case "474": case "481": case "482": case "493": case "503": case "509": case "510": case "513": case "519": case "521": case "534": case "539": case "544": case "556": case "561": case "562": case "564": case "565": case "572": case "575": case "579": case "580": case "583": case "588": case "597": case "599": case "600": case "603": case "622": case "624": case "638": case "642": case "648": case "651": case "666": case "675": case "677": case "679": case "681": case "682": case "683": case "684": case "689": case "698": case "700": case "704": case "709": case "712": case "713": case "718": case "725": case "731": case "735": case "740": case "742": case "750": case "753": case "764": case "768": case "773": case "776": case "780": case "781": case "789": case "791": case "794": case "803": case "809": case "813": case "815": case "821": case "828": case "835": case "838": case "840": case "842": case "848": case "851": case "852": case "854": case "864": case "869": case "871": case "872": case "873": case "893": case "896": case "897": case "914": case "916": case "917": case "918": case "922": case "929": case "942": case "944": case "950": case "953": case "960": case "962": case "970": case "971": case "977": case "983": case "984": case "990": case "991": case "995": case "997": case "1003": case "1009": case "1011": case "1014": case "1029": case "1035": case "1037": case "1043": case "1051": case "1061": case "1065": case "1066": case "1069": case "1084": case "1097": case "1099": case "1109": case "1112": case "1119": case "1128": case "1129": case "1134": case "1135": case "1142": case "1148": case "1150": case "1159": case "1168": case "1171": case "1182": case "1184": case "1185": case "1186": case "1190": case "1198": case "1203": case "1222": case "1229": case "1234": case "1238": case "1240": case "1242": case "1246": case "1247": case "1251": case "1258": case "1277": case "1288": case "1299": case "1300": case "1304": case "1306": case "1307": case "1310": case "1316": case "1320": case "1326": case "1328": case "1329": case "1333": case "1335": case "1336": case "1356": case "1357": case "1360": case "1365": case "1369": case "1370": case "1374": case "1375": case "1377": case "1379": case "1381": case "1404": case "1405": case "1408": case "1416": case "1419": case "1427": case "1436": case "1442": case "1444": case "1445": case "1451": case "1463": case "1466": case "1469": case "1474": case "1484": case "1489": case "1491": case "1493": case "1495": case "1496": case "1510": case "1518": case "1519": case "1520": case "1521": case "1524": case "1528": case "1529": case "1531": case "1543": case "1546": case "1552": case "1554": case "1555": case "1561": case "1562": case "1563": case "1566": case "1567": case "1572": case "1575": case "1577": case "1581": case "1587": case "1590": case "1592": case "1595": case "1596": case "1598": case "1614": case "1619": case "1625": case "1626": case "1628": case "1630": case "1645": case "1646": case "1651": case "1655": case "1658": case "1660": case "1666": case "1673": case "1674": case "1679": case "1683": case "1697": case "1703": case "1710": case "1712": case "1721": case "1723": case "1725": case "1728": case "1729": case "1737": case "1752": 
+                    return {"color": "#6baed6", "fillColor": "#6baed6", "fillOpacity": 0.5, "weight": 2};
+                case "190": case "468": case "662": case "843": case "901": case "1275": case "1312": case "1403": case "1409": case "1410": case "1467": case "1513": case "1657": 
+                    return {"color": null, "fillColor": null, "fillOpacity": 0.5, "weight": 2};
+                default:
+                    return {"color": "#c6dbef", "fillColor": "#c6dbef", "fillOpacity": 0.5, "weight": 2};
+            }
+        }
+        function geo_json_22341d6a59155ed08e40bfe03f56f422_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_22341d6a59155ed08e40bfe03f56f422_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#3388ff",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3388ff",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 2,
+};
+            
+            let style = geo_json_22341d6a59155ed08e40bfe03f56f422_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_22341d6a59155ed08e40bfe03f56f422_onEachFeature(feature, layer) {
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_22341d6a59155ed08e40bfe03f56f422.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_22341d6a59155ed08e40bfe03f56f422_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_22341d6a59155ed08e40bfe03f56f422 = L.geoJson(null, {
+                onEachFeature: geo_json_22341d6a59155ed08e40bfe03f56f422_onEachFeature,
+            
+                style: geo_json_22341d6a59155ed08e40bfe03f56f422_styler,
+                pointToLayer: geo_json_22341d6a59155ed08e40bfe03f56f422_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_22341d6a59155ed08e40bfe03f56f422_add (data) {
+            geo_json_22341d6a59155ed08e40bfe03f56f422
+                .addData(data);
+        }
+            geo_json_22341d6a59155ed08e40bfe03f56f422_add(window.ENVS117_DATA.dataset_3);
+
+        
+    
+    geo_json_22341d6a59155ed08e40bfe03f56f422.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["GEOID", "median_income", "stations_per_10k"];
+    let aliases = ["GEOID", "median_income", "stations_per_10k"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_22341d6a59155ed08e40bfe03f56f422.addTo(map_ac0ec0e6dc899512c8695d67ba0da9ca);
+        
+    
+    var color_map_4e98f0125cfdade144b1bb9456642f01 = {};
+
+    
+    color_map_4e98f0125cfdade144b1bb9456642f01.color = d3.scale.threshold()
+              .domain([12908.0, 13383.134268537075, 13858.26853707415, 14333.402805611222, 14808.537074148297, 15283.671342685371, 15758.805611222444, 16233.939879759519, 16709.074148296593, 17184.208416833666, 17659.342685370742, 18134.476953907815, 18609.611222444888, 19084.745490981964, 19559.879759519037, 20035.01402805611, 20510.148296593186, 20985.28256513026, 21460.416833667332, 21935.55110220441, 22410.685370741485, 22885.819639278558, 23360.95390781563, 23836.088176352707, 24311.22244488978, 24786.356713426852, 25261.49098196393, 25736.625250501, 26211.759519038074, 26686.89378757515, 27162.028056112224, 27637.162324649296, 28112.296593186373, 28587.43086172345, 29062.56513026052, 29537.699398797595, 30012.833667334668, 30487.967935871744, 30963.102204408817, 31438.236472945893, 31913.370741482966, 32388.50501002004, 32863.639278557115, 33338.773547094184, 33813.90781563126, 34289.04208416834, 34764.17635270541, 35239.31062124249, 35714.44488977956, 36189.57915831663, 36664.713426853705, 37139.84769539078, 37614.98196392786, 38090.116232464934, 38565.250501002, 39040.38476953908, 39515.51903807615, 39990.653306613225, 40465.7875751503, 40940.92184368738, 41416.05611222445, 41891.19038076152, 42366.32464929859, 42841.45891783567, 43316.593186372746, 43791.72745490982, 44266.8617234469, 44741.99599198397, 45217.13026052104, 45692.26452905811, 46167.39879759519, 46642.533066132266, 47117.667334669335, 47592.80160320641, 48067.93587174349, 48543.070140280564, 49018.20440881763, 49493.33867735471, 49968.47294589179, 50443.607214428856, 50918.74148296593, 51393.87575150301, 51869.01002004008, 52344.144288577154, 52819.27855711423, 53294.4128256513, 53769.547094188376, 54244.68136272545, 54719.81563126252, 55194.9498997996, 55670.084168336674, 56145.21843687375, 56620.35270541082, 57095.486973947896, 57570.62124248497, 58045.75551102204, 58520.88977955912, 58996.024048096195, 59471.158316633264, 59946.29258517034, 60421.42685370742, 60896.561122244486, 61371.69539078156, 61846.82965931864, 62321.96392785571, 62797.098196392784, 63272.23246492986, 63747.36673346694, 64222.501002004006, 64697.63527054108, 65172.76953907816, 65647.90380761522, 66123.0380761523, 66598.17234468937, 67073.30661322645, 67548.44088176353, 68023.5751503006, 68498.70941883768, 68973.84368737476, 69448.97795591183, 69924.1122244489, 70399.24649298597, 70874.38076152305, 71349.51503006012, 71824.64929859719, 72299.78356713426, 72774.91783567134, 73250.05210420841, 73725.18637274549, 74200.32064128257, 74675.45490981964, 75150.58917835672, 75625.7234468938, 76100.85771543086, 76575.99198396794, 77051.12625250501, 77526.26052104207, 78001.39478957915, 78476.52905811623, 78951.6633266533, 79426.79759519038, 79901.93186372746, 80377.06613226453, 80852.20040080161, 81327.33466933867, 81802.46893787575, 82277.60320641282, 82752.7374749499, 83227.87174348698, 83703.00601202405, 84178.14028056113, 84653.27454909819, 85128.40881763527, 85603.54308617234, 86078.67735470942, 86553.8116232465, 87028.94589178357, 87504.08016032063, 87979.21442885771, 88454.34869739479, 88929.48296593186, 89404.61723446894, 89879.75150300602, 90354.8857715431, 90830.02004008016, 91305.15430861723, 91780.28857715431, 92255.42284569138, 92730.55711422846, 93205.69138276554, 93680.8256513026, 94155.95991983968, 94631.09418837675, 95106.22845691383, 95581.3627254509, 96056.49699398798, 96531.63126252504, 97006.76553106212, 97481.8997995992, 97957.03406813627, 98432.16833667335, 98907.30260521043, 99382.4368737475, 99857.57114228456, 100332.70541082164, 100807.83967935872, 101282.97394789579, 101758.10821643287, 102233.24248496995, 102708.37675350701, 103183.51102204408, 103658.64529058116, 104133.77955911824, 104608.91382765531, 105084.04809619239, 105559.18236472947, 106034.31663326653, 106509.4509018036, 106984.58517034068, 107459.71943887776, 107934.85370741483, 108409.98797595191, 108885.12224448897, 109360.25651302605, 109835.39078156312, 110310.5250501002, 110785.65931863728, 111260.79358717435, 111735.92785571142, 112211.06212424849, 112686.19639278557, 113161.33066132265, 113636.46492985972, 114111.5991983968, 114586.73346693387, 115061.86773547094, 115537.00200400801, 116012.13627254509, 116487.27054108217, 116962.40480961924, 117437.53907815632, 117912.67334669338, 118387.80761523046, 118862.94188376753, 119338.07615230461, 119813.21042084169, 120288.34468937876, 120763.47895791584, 121238.6132264529, 121713.74749498998, 122188.88176352705, 122664.01603206413, 123139.1503006012, 123614.28456913828, 124089.41883767534, 124564.55310621242, 125039.6873747495, 125514.82164328657, 125989.95591182365, 126465.09018036073, 126940.22444889779, 127415.35871743486, 127890.49298597194, 128365.62725450902, 128840.7615230461, 129315.89579158317, 129791.03006012025, 130266.16432865731, 130741.29859719439, 131216.43286573148, 131691.56713426852, 132166.70140280563, 132641.83567134268, 133116.96993987975, 133592.10420841683, 134067.2384769539, 134542.37274549098, 135017.50701402806, 135492.64128256514, 135967.7755511022, 136442.9098196393, 136918.04408817634, 137393.17835671344, 137868.3126252505, 138343.4468937876, 138818.58116232464, 139293.71543086172, 139768.8496993988, 140243.98396793587, 140719.11823647295, 141194.25250501002, 141669.3867735471, 142144.52104208415, 142619.65531062125, 143094.7895791583, 143569.9238476954, 144045.05811623245, 144520.19238476953, 144995.3266533066, 145470.46092184368, 145945.59519038076, 146420.72945891783, 146895.8637274549, 147370.997995992, 147846.13226452906, 148321.26653306614, 148796.40080160322, 149271.5350701403, 149746.66933867734, 150221.80360721442, 150696.9378757515, 151172.07214428857, 151647.20641282565, 152122.34068136272, 152597.4749498998, 153072.60921843688, 153547.74348697395, 154022.87775551103, 154498.0120240481, 154973.14629258518, 155448.28056112226, 155923.4148296593, 156398.54909819638, 156873.68336673346, 157348.81763527053, 157823.9519038076, 158299.0861723447, 158774.22044088176, 159249.35470941884, 159724.48897795592, 160199.623246493, 160674.75751503007, 161149.89178356715, 161625.02605210422, 162100.16032064127, 162575.29458917835, 163050.42885771542, 163525.5631262525, 164000.69739478957, 164475.83166332665, 164950.96593186373, 165426.1002004008, 165901.23446893788, 166376.36873747496, 166851.50300601203, 167326.6372745491, 167801.7715430862, 168276.90581162323, 168752.0400801603, 169227.1743486974, 169702.30861723446, 170177.44288577154, 170652.57715430862, 171127.7114228457, 171602.84569138277, 172077.97995991984, 172553.11422845692, 173028.248496994, 173503.38276553107, 173978.51703406815, 174453.6513026052, 174928.78557114227, 175403.91983967935, 175879.05410821643, 176354.1883767535, 176829.32264529058, 177304.45691382766, 177779.59118236473, 178254.7254509018, 178729.8597194389, 179204.99398797596, 179680.12825651304, 180155.2625250501, 180630.39679358716, 181105.53106212424, 181580.66533066132, 182055.7995991984, 182530.93386773547, 183006.06813627254, 183481.20240480962, 183956.3366733467, 184431.47094188377, 184906.60521042085, 185381.73947895793, 185856.873747495, 186332.00801603205, 186807.14228456913, 187282.2765531062, 187757.41082164328, 188232.54509018036, 188707.67935871743, 189182.8136272545, 189657.94789579159, 190133.08216432866, 190608.21643286574, 191083.35070140281, 191558.4849699399, 192033.61923847697, 192508.75350701401, 192983.8877755511, 193459.02204408817, 193934.15631262524, 194409.29058116232, 194884.4248496994, 195359.55911823647, 195834.69338677355, 196309.82765531063, 196784.9619238477, 197260.09619238478, 197735.23046092186, 198210.36472945893, 198685.49899799598, 199160.63326653306, 199635.76753507013, 200110.9018036072, 200586.03607214428, 201061.17034068136, 201536.30460921844, 202011.4388777555, 202486.5731462926, 202961.70741482967, 203436.84168336674, 203911.97595190382, 204387.1102204409, 204862.24448897794, 205337.37875751502, 205812.5130260521, 206287.64729458917, 206762.78156312625, 207237.91583166333, 207713.0501002004, 208188.18436873748, 208663.31863727455, 209138.45290581163, 209613.5871743487, 210088.72144288578, 210563.85571142283, 211038.9899799599, 211514.12424849698, 211989.25851703406, 212464.39278557114, 212939.5270541082, 213414.6613226453, 213889.79559118237, 214364.92985971944, 214840.06412825652, 215315.1983967936, 215790.33266533067, 216265.46693386775, 216740.6012024048, 217215.73547094187, 217690.86973947895, 218166.00400801603, 218641.1382765531, 219116.27254509018, 219591.40681362725, 220066.54108216433, 220541.6753507014, 221016.80961923848, 221491.94388777556, 221967.07815631264, 222442.2124248497, 222917.34669338676, 223392.48096192384, 223867.6152304609, 224342.749498998, 224817.88376753507, 225293.01803607214, 225768.15230460922, 226243.2865731463, 226718.42084168337, 227193.55511022045, 227668.68937875752, 228143.8236472946, 228618.95791583168, 229094.09218436872, 229569.2264529058, 230044.36072144288, 230519.49498997995, 230994.62925851703, 231469.7635270541, 231944.89779559118, 232420.03206412826, 232895.16633266534, 233370.3006012024, 233845.4348697395, 234320.56913827657, 234795.70340681364, 235270.8376753507, 235745.97194388777, 236221.10621242484, 236696.24048096192, 237171.374749499, 237646.50901803607, 238121.64328657315, 238596.77755511022, 239071.9118236473, 239547.04609218438, 240022.18036072145, 240497.31462925853, 240972.44889779558, 241447.58316633265, 241922.71743486973, 242397.8517034068, 242872.98597194388, 243348.12024048096, 243823.25450901804, 244298.3887775551, 244773.5230460922, 245248.65731462926, 245723.79158316634, 246198.92585170342, 246674.0601202405, 247149.19438877754, 247624.32865731462, 248099.4629258517, 248574.59719438877, 249049.73146292585, 249524.86573146292, 250000.0])
+              .range(['#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#f7fbffff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#c6dbefff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#6baed6ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#2171b5ff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff', '#08306bff']);
+    
+
+    color_map_4e98f0125cfdade144b1bb9456642f01.x = d3.scale.linear()
+              .domain([12908.0, 250000.0])
+              .range([0, 450 - 50]);
+
+    color_map_4e98f0125cfdade144b1bb9456642f01.legend = L.control({position: 'topright'});
+    color_map_4e98f0125cfdade144b1bb9456642f01.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_4e98f0125cfdade144b1bb9456642f01.legend.addTo(map_ac0ec0e6dc899512c8695d67ba0da9ca);
+
+    color_map_4e98f0125cfdade144b1bb9456642f01.xAxis = d3.svg.axis()
+        .scale(color_map_4e98f0125cfdade144b1bb9456642f01.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([12908.0, 94591.40000000001, 122326.80000000002, 155598.0, 197948.40000000002, 250000.0]);
+
+    color_map_4e98f0125cfdade144b1bb9456642f01.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_4e98f0125cfdade144b1bb9456642f01.g = color_map_4e98f0125cfdade144b1bb9456642f01.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_4e98f0125cfdade144b1bb9456642f01.g.selectAll("rect")
+        .data(color_map_4e98f0125cfdade144b1bb9456642f01.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_4e98f0125cfdade144b1bb9456642f01.x(color_map_4e98f0125cfdade144b1bb9456642f01.color.domain()[i - 1]) : color_map_4e98f0125cfdade144b1bb9456642f01.x.range()[0],
+            x1: i < color_map_4e98f0125cfdade144b1bb9456642f01.color.domain().length ? color_map_4e98f0125cfdade144b1bb9456642f01.x(color_map_4e98f0125cfdade144b1bb9456642f01.color.domain()[i]) : color_map_4e98f0125cfdade144b1bb9456642f01.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_4e98f0125cfdade144b1bb9456642f01.g.call(color_map_4e98f0125cfdade144b1bb9456642f01.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("median_income");
+    
+        function geo_json_ebc3a3042a893a78c7ef1a4163b2555d_styler(feature) {
+            switch(feature.id) {
+                case "0": case "1": case "4": case "12": case "15": case "16": case "22": case "23": case "27": case "30": case "34": case "39": case "43": case "45": case "62": case "80": case "83": case "88": case "91": case "93": case "94": case "96": case "98": case "99": case "106": case "119": case "120": case "122": case "123": case "134": case "139": case "140": case "144": case "146": case "147": case "148": case "157": case "162": case "175": case "176": case "177": case "180": case "187": case "194": case "203": case "206": case "207": case "210": case "212": case "217": case "219": case "223": case "225": case "228": case "229": case "253": case "264": case "270": case "273": case "294": case "295": case "296": case "300": case "305": case "306": case "307": case "312": case "315": case "320": case "321": case "322": case "327": case "328": case "333": case "334": case "338": case "339": case "347": case "348": case "349": case "356": case "357": case "363": case "367": case "369": case "373": case "375": case "377": case "381": case "382": case "386": case "387": case "400": case "405": case "407": case "418": case "421": case "422": case "427": case "428": case "429": case "432": case "442": case "443": case "445": case "451": case "456": case "457": case "474": case "481": case "493": case "504": case "505": case "512": case "514": case "515": case "519": case "531": case "533": case "534": case "537": case "545": case "552": case "556": case "557": case "560": case "561": case "566": case "567": case "568": case "572": case "574": case "593": case "594": case "599": case "601": case "607": case "611": case "620": case "633": case "642": case "651": case "654": case "655": case "673": case "676": case "677": case "678": case "681": case "682": case "696": case "699": case "700": case "709": case "713": case "718": case "723": case "734": case "747": case "749": case "750": case "751": case "752": case "753": case "757": case "762": case "785": case "787": case "788": case "796": case "804": case "809": case "811": case "813": case "815": case "821": case "822": case "824": case "828": case "831": case "835": case "836": case "847": case "849": case "851": case "870": case "871": case "873": case "878": case "890": case "892": case "893": case "896": case "897": case "899": case "904": case "917": case "920": case "922": case "928": case "931": case "934": case "939": case "940": case "942": case "945": case "950": case "951": case "963": case "975": case "977": case "983": case "985": case "990": case "991": case "992": case "1012": case "1016": case "1021": case "1023": case "1024": case "1033": case "1035": case "1036": case "1037": case "1043": case "1048": case "1054": case "1062": case "1072": case "1085": case "1088": case "1089": case "1092": case "1094": case "1098": case "1101": case "1110": case "1123": case "1127": case "1147": case "1158": case "1165": case "1166": case "1168": case "1170": case "1171": case "1174": case "1178": case "1193": case "1220": case "1221": case "1222": case "1232": case "1233": case "1244": case "1246": case "1253": case "1256": case "1269": case "1271": case "1276": case "1282": case "1284": case "1286": case "1298": case "1302": case "1303": case "1304": case "1319": case "1321": case "1322": case "1324": case "1325": case "1333": case "1335": case "1336": case "1337": case "1347": case "1350": case "1353": case "1356": case "1358": case "1360": case "1375": case "1379": case "1382": case "1390": case "1394": case "1446": case "1448": case "1458": case "1460": case "1462": case "1477": case "1484": case "1490": case "1491": case "1496": case "1503": case "1512": case "1517": case "1519": case "1525": case "1526": case "1530": case "1541": case "1542": case "1543": case "1558": case "1560": case "1561": case "1569": case "1589": case "1594": case "1595": case "1600": case "1601": case "1605": case "1606": case "1607": case "1614": case "1625": case "1626": case "1628": case "1642": case "1650": case "1651": case "1654": case "1658": case "1659": case "1660": case "1664": case "1676": case "1697": case "1703": case "1705": case "1708": case "1711": case "1712": case "1714": case "1722": case "1725": case "1728": case "1740": case "1742": case "1746": case "1748": case "1750": case "1754": case "1757": 
+                    return {"color": "#c7e9c0", "fillColor": "#c7e9c0", "fillOpacity": 0.5, "weight": 2};
+                case "2": case "17": case "18": case "19": case "21": case "24": case "46": case "50": case "53": case "54": case "57": case "60": case "63": case "68": case "77": case "86": case "92": case "100": case "102": case "107": case "117": case "121": case "126": case "129": case "132": case "133": case "149": case "154": case "164": case "169": case "170": case "171": case "174": case "183": case "185": case "192": case "193": case "196": case "197": case "198": case "202": case "213": case "218": case "224": case "231": case "244": case "248": case "249": case "250": case "251": case "252": case "256": case "258": case "262": case "263": case "272": case "277": case "281": case "285": case "286": case "287": case "291": case "297": case "298": case "302": case "303": case "309": case "311": case "316": case "323": case "340": case "341": case "343": case "344": case "351": case "355": case "361": case "371": case "372": case "389": case "401": case "402": case "403": case "408": case "411": case "414": case "423": case "424": case "430": case "433": case "437": case "439": case "444": case "449": case "452": case "454": case "463": case "464": case "465": case "469": case "475": case "483": case "485": case "489": case "490": case "491": case "492": case "499": case "511": case "518": case "523": case "524": case "526": case "532": case "535": case "538": case "539": case "546": case "553": case "555": case "559": case "562": case "563": case "565": case "573": case "579": case "584": case "591": case "592": case "598": case "602": case "604": case "606": case "608": case "613": case "616": case "617": case "619": case "623": case "624": case "631": case "632": case "634": case "635": case "636": case "637": case "639": case "643": case "644": case "648": case "659": case "663": case "664": case "667": case "672": case "674": case "690": case "693": case "695": case "697": case "698": case "714": case "726": case "727": case "730": case "732": case "735": case "754": case "770": case "771": case "772": case "786": case "793": case "798": case "802": case "805": case "810": case "812": case "816": case "838": case "848": case "850": case "854": case "857": case "859": case "882": case "887": case "891": case "894": case "898": case "903": case "910": case "911": case "912": case "913": case "919": case "925": case "930": case "952": case "961": case "964": case "970": case "994": case "995": case "1000": case "1003": case "1004": case "1005": case "1007": case "1010": case "1011": case "1022": case "1027": case "1028": case "1039": case "1050": case "1061": case "1071": case "1083": case "1102": case "1104": case "1111": case "1117": case "1124": case "1128": case "1140": case "1141": case "1142": case "1145": case "1148": case "1150": case "1154": case "1159": case "1163": case "1179": case "1183": case "1184": case "1185": case "1189": case "1191": case "1195": case "1203": case "1210": case "1211": case "1212": case "1213": case "1214": case "1216": case "1223": case "1241": case "1242": case "1243": case "1245": case "1252": case "1257": case "1258": case "1263": case "1272": case "1277": case "1290": case "1294": case "1297": case "1310": case "1314": case "1315": case "1318": case "1323": case "1328": case "1349": case "1351": case "1361": case "1363": case "1370": case "1386": case "1397": case "1400": case "1405": case "1406": case "1415": case "1425": case "1433": case "1441": case "1445": case "1450": case "1451": case "1463": case "1466": case "1469": case "1483": case "1485": case "1489": case "1493": case "1495": case "1502": case "1504": case "1507": case "1514": case "1527": case "1535": case "1540": case "1547": case "1548": case "1553": case "1559": case "1563": case "1567": case "1570": case "1573": case "1578": case "1583": case "1584": case "1590": case "1592": case "1596": case "1608": case "1621": case "1623": case "1629": case "1631": case "1632": case "1633": case "1643": case "1661": case "1665": case "1667": case "1669": case "1672": case "1673": case "1682": case "1688": case "1690": case "1691": case "1692": case "1693": case "1694": case "1695": case "1700": case "1701": case "1702": case "1706": case "1718": case "1719": case "1720": case "1721": case "1723": case "1730": case "1731": case "1745": case "1751": case "1756": case "1759": 
+                    return {"color": "#238b45", "fillColor": "#238b45", "fillOpacity": 0.5, "weight": 2};
+                case "3": case "5": case "6": case "7": case "8": case "11": case "13": case "14": case "26": case "29": case "31": case "32": case "33": case "41": case "58": case "78": case "81": case "82": case "84": case "87": case "95": case "97": case "103": case "109": case "112": case "113": case "130": case "135": case "145": case "152": case "155": case "159": case "160": case "163": case "167": case "181": case "182": case "186": case "189": case "199": case "205": case "208": case "211": case "214": case "215": case "216": case "220": case "221": case "227": case "234": case "235": case "237": case "242": case "260": case "265": case "266": case "267": case "269": case "271": case "276": case "282": case "283": case "301": case "313": case "319": case "326": case "330": case "331": case "332": case "337": case "342": case "353": case "354": case "359": case "368": case "370": case "378": case "379": case "385": case "413": case "441": case "458": case "472": case "476": case "477": case "478": case "479": case "482": case "502": case "506": case "507": case "508": case "513": case "516": case "517": case "521": case "522": case "530": case "540": case "541": case "558": case "576": case "589": case "595": case "596": case "629": case "630": case "649": case "650": case "653": case "656": case "657": case "658": case "660": case "670": case "671": case "675": case "683": case "684": case "685": case "722": case "724": case "728": case "731": case "733": case "763": case "764": case "773": case "776": case "779": case "781": case "782": case "783": case "784": case "789": case "790": case "792": case "794": case "795": case "797": case "799": case "806": case "807": case "808": case "814": case "819": case "820": case "823": case "826": case "827": case "830": case "832": case "834": case "840": case "841": case "844": case "845": case "852": case "853": case "861": case "862": case "867": case "868": case "872": case "876": case "877": case "888": case "889": case "895": case "916": case "929": case "932": case "933": case "935": case "938": case "941": case "943": case "946": case "949": case "954": case "955": case "956": case "960": case "962": case "976": case "978": case "979": case "980": case "981": case "982": case "986": case "987": case "993": case "999": case "1002": case "1013": case "1017": case "1018": case "1020": case "1025": case "1031": case "1038": case "1040": case "1044": case "1045": case "1056": case "1059": case "1063": case "1064": case "1065": case "1075": case "1079": case "1090": case "1095": case "1100": case "1105": case "1106": case "1109": case "1114": case "1118": case "1122": case "1139": case "1144": case "1152": case "1157": case "1160": case "1161": case "1162": case "1167": case "1169": case "1175": case "1180": case "1190": case "1192": case "1198": case "1201": case "1204": case "1205": case "1208": case "1209": case "1215": case "1218": case "1219": case "1228": case "1235": case "1236": case "1239": case "1240": case "1248": case "1249": case "1250": case "1254": case "1260": case "1261": case "1264": case "1265": case "1266": case "1267": case "1278": case "1281": case "1287": case "1292": case "1296": case "1299": case "1311": case "1330": case "1338": case "1339": case "1340": case "1342": case "1343": case "1344": case "1345": case "1348": case "1352": case "1354": case "1355": case "1357": case "1359": case "1368": case "1380": case "1387": case "1427": case "1439": case "1449": case "1461": case "1470": case "1471": case "1475": case "1476": case "1479": case "1492": case "1498": case "1499": case "1500": case "1508": case "1511": case "1522": case "1531": case "1536": case "1537": case "1544": case "1555": case "1564": case "1565": case "1566": case "1571": case "1575": case "1577": case "1580": case "1581": case "1585": case "1586": case "1588": case "1591": case "1593": case "1597": case "1602": case "1603": case "1604": case "1612": case "1622": case "1630": case "1635": case "1638": case "1639": case "1641": case "1644": case "1646": case "1647": case "1648": case "1649": case "1652": case "1656": case "1674": case "1675": case "1677": case "1678": case "1681": case "1683": case "1685": case "1704": case "1724": case "1726": case "1729": case "1735": case "1736": case "1737": case "1743": case "1747": case "1749": case "1752": 
+                    return {"color": "#f7fcf5", "fillColor": "#f7fcf5", "fillOpacity": 0.5, "weight": 2};
+                case "37": case "38": case "42": case "44": case "47": case "56": case "64": case "65": case "66": case "67": case "69": case "70": case "71": case "72": case "73": case "74": case "75": case "90": case "101": case "105": case "108": case "115": case "116": case "125": case "136": case "138": case "150": case "158": case "166": case "168": case "184": case "191": case "201": case "209": case "230": case "236": case "238": case "240": case "241": case "243": case "246": case "247": case "254": case "255": case "259": case "261": case "268": case "274": case "278": case "280": case "289": case "292": case "299": case "335": case "345": case "390": case "391": case "392": case "393": case "394": case "395": case "396": case "397": case "398": case "399": case "409": case "410": case "417": case "425": case "426": case "431": case "434": case "435": case "436": case "438": case "440": case "446": case "447": case "448": case "459": case "460": case "461": case "462": case "466": case "467": case "484": case "487": case "495": case "496": case "525": case "527": case "529": case "542": case "549": case "551": case "554": case "569": case "578": case "580": case "581": case "582": case "585": case "586": case "588": case "590": case "600": case "603": case "605": case "612": case "614": case "615": case "618": case "622": case "640": case "645": case "646": case "647": case "661": case "662": case "666": case "687": case "688": case "689": case "691": case "692": case "694": case "701": case "702": case "703": case "704": case "705": case "706": case "707": case "708": case "711": case "719": case "729": case "736": case "737": case "738": case "739": case "740": case "741": case "742": case "743": case "744": case "745": case "746": case "759": case "760": case "761": case "766": case "767": case "800": case "801": case "817": case "837": case "839": case "842": case "846": case "855": case "856": case "858": case "860": case "864": case "865": case "874": case "875": case "880": case "881": case "885": case "886": case "901": case "905": case "909": case "924": case "926": case "944": case "947": case "953": case "959": case "965": case "966": case "967": case "968": case "971": case "972": case "973": case "974": case "996": case "998": case "1001": case "1006": case "1015": case "1026": case "1030": case "1049": case "1073": case "1077": case "1080": case "1082": case "1084": case "1087": case "1097": case "1099": case "1103": case "1116": case "1125": case "1130": case "1131": case "1132": case "1133": case "1135": case "1136": case "1137": case "1138": case "1143": case "1146": case "1153": case "1164": case "1173": case "1176": case "1177": case "1181": case "1188": case "1200": case "1206": case "1207": case "1225": case "1255": case "1259": case "1274": case "1275": case "1288": case "1289": case "1291": case "1293": case "1301": case "1305": case "1306": case "1307": case "1308": case "1309": case "1312": case "1313": case "1316": case "1317": case "1334": case "1362": case "1364": case "1365": case "1366": case "1367": case "1369": case "1371": case "1373": case "1374": case "1376": case "1377": case "1383": case "1384": case "1385": case "1391": case "1392": case "1393": case "1395": case "1396": case "1398": case "1399": case "1401": case "1403": case "1408": case "1409": case "1410": case "1411": case "1412": case "1413": case "1414": case "1416": case "1417": case "1418": case "1419": case "1420": case "1421": case "1422": case "1423": case "1424": case "1426": case "1428": case "1429": case "1430": case "1431": case "1432": case "1434": case "1435": case "1436": case "1437": case "1438": case "1442": case "1452": case "1453": case "1457": case "1467": case "1468": case "1472": case "1473": case "1478": case "1486": case "1487": case "1488": case "1494": case "1505": case "1506": case "1513": case "1515": case "1516": case "1520": case "1521": case "1523": case "1538": case "1549": case "1550": case "1551": case "1552": case "1557": case "1568": case "1572": case "1574": case "1579": case "1610": case "1617": case "1619": case "1636": case "1640": case "1657": case "1662": case "1663": case "1666": case "1670": case "1671": case "1679": case "1686": case "1689": case "1699": case "1707": case "1709": case "1710": case "1733": case "1734": case "1739": case "1741": case "1758": 
+                    return {"color": "#00441b", "fillColor": "#00441b", "fillOpacity": 0.5, "weight": 2};
+                case "190": case "468": case "843": 
+                    return {"color": null, "fillColor": null, "fillOpacity": 0.5, "weight": 2};
+                default:
+                    return {"color": "#74c476", "fillColor": "#74c476", "fillOpacity": 0.5, "weight": 2};
+            }
+        }
+        function geo_json_ebc3a3042a893a78c7ef1a4163b2555d_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_ebc3a3042a893a78c7ef1a4163b2555d_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#3388ff",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3388ff",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 2,
+};
+            
+            let style = geo_json_ebc3a3042a893a78c7ef1a4163b2555d_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_ebc3a3042a893a78c7ef1a4163b2555d_onEachFeature(feature, layer) {
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_ebc3a3042a893a78c7ef1a4163b2555d.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_ebc3a3042a893a78c7ef1a4163b2555d_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_ebc3a3042a893a78c7ef1a4163b2555d = L.geoJson(null, {
+                onEachFeature: geo_json_ebc3a3042a893a78c7ef1a4163b2555d_onEachFeature,
+            
+                style: geo_json_ebc3a3042a893a78c7ef1a4163b2555d_styler,
+                pointToLayer: geo_json_ebc3a3042a893a78c7ef1a4163b2555d_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_ebc3a3042a893a78c7ef1a4163b2555d_add (data) {
+            geo_json_ebc3a3042a893a78c7ef1a4163b2555d
+                .addData(data);
+        }
+            geo_json_ebc3a3042a893a78c7ef1a4163b2555d_add(window.ENVS117_DATA.dataset_4);
+
+        
+    
+    geo_json_ebc3a3042a893a78c7ef1a4163b2555d.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["GEOID", "renter_share", "stations_per_10k"];
+    let aliases = ["GEOID", "renter_share", "stations_per_10k"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+    var color_map_dc1aeb9e33877907415fed00617de6b1 = {};
+
+    
+    color_map_dc1aeb9e33877907415fed00617de6b1.color = d3.scale.threshold()
+              .domain([0.0, 0.20040080160320642, 0.40080160320641284, 0.6012024048096193, 0.8016032064128257, 1.002004008016032, 1.2024048096192386, 1.402805611222445, 1.6032064128256514, 1.8036072144288577, 2.004008016032064, 2.2044088176352705, 2.404809619238477, 2.6052104208416833, 2.80561122244489, 3.006012024048096, 3.2064128256513027, 3.406813627254509, 3.6072144288577155, 3.8076152304609217, 4.008016032064128, 4.208416833667335, 4.408817635270541, 4.609218436873747, 4.809619238476954, 5.01002004008016, 5.210420841683367, 5.410821643286573, 5.61122244488978, 5.811623246492986, 6.012024048096192, 6.212424849699399, 6.412825651302605, 6.613226452905812, 6.813627254509018, 7.014028056112225, 7.214428857715431, 7.414829659318637, 7.615230460921843, 7.81563126252505, 8.016032064128256, 8.216432865731463, 8.41683366733467, 8.617234468937875, 8.817635270541082, 9.01803607214429, 9.218436873747494, 9.418837675350701, 9.619238476953909, 9.819639278557114, 10.02004008016032, 10.220440881763528, 10.420841683366733, 10.62124248496994, 10.821643286573146, 11.022044088176353, 11.22244488977956, 11.422845691382765, 11.623246492985972, 11.823647294589179, 12.024048096192384, 12.224448897795591, 12.424849699398798, 12.625250501002004, 12.82565130260521, 13.026052104208416, 13.226452905811623, 13.42685370741483, 13.627254509018035, 13.827655310621243, 14.02805611222445, 14.228456913827655, 14.428857715430862, 14.629258517034069, 14.829659318637274, 15.030060120240481, 15.230460921843687, 15.430861723446894, 15.6312625250501, 15.831663326653306, 16.03206412825651, 16.23246492985972, 16.432865731462925, 16.63326653306613, 16.83366733466934, 17.034068136272545, 17.23446893787575, 17.43486973947896, 17.635270541082164, 17.83567134268537, 18.03607214428858, 18.236472945891784, 18.43687374749499, 18.637274549098198, 18.837675350701403, 19.03807615230461, 19.238476953907817, 19.438877755511022, 19.639278557114228, 19.839679358717436, 20.04008016032064, 20.240480961923847, 20.440881763527056, 20.64128256513026, 20.841683366733466, 21.04208416833667, 21.24248496993988, 21.442885771543086, 21.64328657314629, 21.8436873747495, 22.044088176352705, 22.24448897795591, 22.44488977955912, 22.645290581162325, 22.84569138276553, 23.04609218436874, 23.246492985971944, 23.44689378757515, 23.647294589178358, 23.847695390781563, 24.04809619238477, 24.248496993987978, 24.448897795591183, 24.649298597194388, 24.849699398797597, 25.050100200400802, 25.250501002004007, 25.450901803607213, 25.65130260521042, 25.851703406813627, 26.052104208416832, 26.25250501002004, 26.452905811623246, 26.65330661322645, 26.85370741482966, 27.054108216432866, 27.25450901803607, 27.45490981963928, 27.655310621242485, 27.85571142284569, 28.0561122244489, 28.256513026052104, 28.45691382765531, 28.65731462925852, 28.857715430861724, 29.05811623246493, 29.258517034068138, 29.458917835671343, 29.65931863727455, 29.859719438877754, 30.060120240480963, 30.260521042084168, 30.460921843687373, 30.661322645290582, 30.861723446893787, 31.062124248496993, 31.2625250501002, 31.462925851703407, 31.663326653306612, 31.86372745490982, 32.06412825651302, 32.26452905811623, 32.46492985971944, 32.66533066132264, 32.86573146292585, 33.06613226452906, 33.26653306613226, 33.46693386773547, 33.66733466933868, 33.86773547094188, 34.06813627254509, 34.2685370741483, 34.4689378757515, 34.66933867735471, 34.86973947895792, 35.07014028056112, 35.27054108216433, 35.47094188376754, 35.67134268537074, 35.87174348697395, 36.07214428857716, 36.27254509018036, 36.47294589178357, 36.673346693386776, 36.87374749498998, 37.07414829659319, 37.274549098196395, 37.4749498997996, 37.675350701402806, 37.875751503006015, 38.07615230460922, 38.276553106212425, 38.476953907815634, 38.677354709418836, 38.877755511022045, 39.078156312625254, 39.278557114228455, 39.478957915831664, 39.67935871743487, 39.879759519038075, 40.08016032064128, 40.28056112224449, 40.480961923847694, 40.6813627254509, 40.88176352705411, 41.08216432865731, 41.28256513026052, 41.482965931863724, 41.68336673346693, 41.88376753507014, 42.08416833667334, 42.28456913827655, 42.48496993987976, 42.68537074148296, 42.88577154308617, 43.08617234468938, 43.28657314629258, 43.48697394789579, 43.687374749499, 43.8877755511022, 44.08817635270541, 44.28857715430862, 44.48897795591182, 44.68937875751503, 44.88977955911824, 45.09018036072144, 45.29058116232465, 45.49098196392786, 45.69138276553106, 45.89178356713427, 46.09218436873748, 46.29258517034068, 46.49298597194389, 46.6933867735471, 46.8937875751503, 47.09418837675351, 47.294589178356716, 47.49498997995992, 47.69539078156313, 47.895791583166336, 48.09619238476954, 48.296593186372746, 48.496993987975955, 48.69739478957916, 48.897795591182366, 49.098196392785574, 49.298597194388776, 49.498997995991985, 49.699398797595194, 49.899799599198396, 50.100200400801604, 50.300601202404806, 50.501002004008015, 50.701402805611224, 50.901803607214426, 51.102204408817634, 51.30260521042084, 51.503006012024045, 51.703406813627254, 51.90380761523046, 52.104208416833664, 52.30460921843687, 52.50501002004008, 52.705410821643284, 52.90581162324649, 53.1062124248497, 53.3066132264529, 53.50701402805611, 53.70741482965932, 53.90781563126252, 54.10821643286573, 54.30861723446894, 54.50901803607214, 54.70941883767535, 54.90981963927856, 55.11022044088176, 55.31062124248497, 55.51102204408818, 55.71142284569138, 55.91182364729459, 56.1122244488978, 56.312625250501, 56.51302605210421, 56.71342685370742, 56.91382765531062, 57.11422845691383, 57.31462925851704, 57.51503006012024, 57.71543086172345, 57.91583166332666, 58.11623246492986, 58.31663326653307, 58.517034068136276, 58.71743486973948, 58.91783567134269, 59.11823647294589, 59.3186372745491, 59.519038076152306, 59.71943887775551, 59.91983967935872, 60.120240480961925, 60.32064128256513, 60.521042084168336, 60.721442885771545, 60.921843687374746, 61.122244488977955, 61.322645290581164, 61.523046092184366, 61.723446893787575, 61.92384769539078, 62.124248496993985, 62.324649298597194, 62.5250501002004, 62.725450901803605, 62.92585170340681, 63.12625250501002, 63.326653306613224, 63.52705410821643, 63.72745490981964, 63.92785571142284, 64.12825651302605, 64.32865731462925, 64.52905811623246, 64.72945891783567, 64.92985971943888, 65.13026052104209, 65.33066132264528, 65.53106212424849, 65.7314629258517, 65.93186372745491, 66.13226452905812, 66.33266533066133, 66.53306613226452, 66.73346693386773, 66.93386773547094, 67.13426853707415, 67.33466933867736, 67.53507014028057, 67.73547094188376, 67.93587174348697, 68.13627254509018, 68.33667334669339, 68.5370741482966, 68.7374749498998, 68.937875751503, 69.13827655310621, 69.33867735470942, 69.53907815631263, 69.73947895791584, 69.93987975951904, 70.14028056112224, 70.34068136272545, 70.54108216432866, 70.74148296593187, 70.94188376753507, 71.14228456913828, 71.34268537074148, 71.54308617234469, 71.7434869739479, 71.9438877755511, 72.14428857715431, 72.34468937875752, 72.54509018036072, 72.74549098196393, 72.94589178356713, 73.14629258517034, 73.34669338677355, 73.54709418837675, 73.74749498997996, 73.94789579158316, 74.14829659318637, 74.34869739478958, 74.54909819639279, 74.74949899799599, 74.9498997995992, 75.1503006012024, 75.35070140280561, 75.55110220440882, 75.75150300601203, 75.95190380761522, 76.15230460921843, 76.35270541082164, 76.55310621242485, 76.75350701402806, 76.95390781563127, 77.15430861723446, 77.35470941883767, 77.55511022044088, 77.75551102204409, 77.9559118236473, 78.15631262525051, 78.3567134268537, 78.55711422845691, 78.75751503006012, 78.95791583166333, 79.15831663326654, 79.35871743486975, 79.55911823647294, 79.75951903807615, 79.95991983967936, 80.16032064128257, 80.36072144288578, 80.56112224448898, 80.76152304609218, 80.96192384769539, 81.1623246492986, 81.3627254509018, 81.56312625250501, 81.76352705410822, 81.96392785571142, 82.16432865731463, 82.36472945891784, 82.56513026052104, 82.76553106212425, 82.96593186372745, 83.16633266533066, 83.36673346693387, 83.56713426853707, 83.76753507014028, 83.96793587174349, 84.16833667334669, 84.3687374749499, 84.5691382765531, 84.76953907815631, 84.96993987975952, 85.17034068136273, 85.37074148296593, 85.57114228456913, 85.77154308617234, 85.97194388777555, 86.17234468937876, 86.37274549098197, 86.57314629258516, 86.77354709418837, 86.97394789579158, 87.17434869739479, 87.374749498998, 87.57515030060121, 87.7755511022044, 87.97595190380761, 88.17635270541082, 88.37675350701403, 88.57715430861724, 88.77755511022045, 88.97795591182364, 89.17835671342685, 89.37875751503006, 89.57915831663327, 89.77955911823648, 89.97995991983969, 90.18036072144288, 90.38076152304609, 90.5811623246493, 90.78156312625251, 90.98196392785572, 91.18236472945891, 91.38276553106212, 91.58316633266533, 91.78356713426854, 91.98396793587175, 92.18436873747495, 92.38476953907815, 92.58517034068136, 92.78557114228457, 92.98597194388778, 93.18637274549098, 93.3867735470942, 93.58717434869739, 93.7875751503006, 93.9879759519038, 94.18837675350701, 94.38877755511022, 94.58917835671343, 94.78957915831663, 94.98997995991984, 95.19038076152304, 95.39078156312625, 95.59118236472946, 95.79158316633267, 95.99198396793587, 96.19238476953907, 96.39278557114228, 96.59318637274549, 96.7935871743487, 96.99398797595191, 97.1943887775551, 97.39478957915831, 97.59519038076152, 97.79559118236473, 97.99599198396794, 98.19639278557115, 98.39679358717434, 98.59719438877755, 98.79759519038076, 98.99799599198397, 99.19839679358718, 99.39879759519039, 99.59919839679358, 99.79959919839679, 100.0])
+              .range(['#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#f7fcf5ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#c7e9c0ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#74c476ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#238b45ff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff', '#00441bff']);
+    
+
+    color_map_dc1aeb9e33877907415fed00617de6b1.x = d3.scale.linear()
+              .domain([0.0, 100.0])
+              .range([0, 450 - 50]);
+
+    color_map_dc1aeb9e33877907415fed00617de6b1.legend = L.control({position: 'topright'});
+    color_map_dc1aeb9e33877907415fed00617de6b1.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_dc1aeb9e33877907415fed00617de6b1.legend.addTo(map_ac0ec0e6dc899512c8695d67ba0da9ca);
+
+    color_map_dc1aeb9e33877907415fed00617de6b1.xAxis = d3.svg.axis()
+        .scale(color_map_dc1aeb9e33877907415fed00617de6b1.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 19.309333602993227, 32.633025425501394, 47.73915442549436, 67.4399768943072, 100.0]);
+
+    color_map_dc1aeb9e33877907415fed00617de6b1.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_dc1aeb9e33877907415fed00617de6b1.g = color_map_dc1aeb9e33877907415fed00617de6b1.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_dc1aeb9e33877907415fed00617de6b1.g.selectAll("rect")
+        .data(color_map_dc1aeb9e33877907415fed00617de6b1.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_dc1aeb9e33877907415fed00617de6b1.x(color_map_dc1aeb9e33877907415fed00617de6b1.color.domain()[i - 1]) : color_map_dc1aeb9e33877907415fed00617de6b1.x.range()[0],
+            x1: i < color_map_dc1aeb9e33877907415fed00617de6b1.color.domain().length ? color_map_dc1aeb9e33877907415fed00617de6b1.x(color_map_dc1aeb9e33877907415fed00617de6b1.color.domain()[i]) : color_map_dc1aeb9e33877907415fed00617de6b1.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_dc1aeb9e33877907415fed00617de6b1.g.call(color_map_dc1aeb9e33877907415fed00617de6b1.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("renter_share");
+    
+        function geo_json_1e2b7ebe9f2139259b04ebd590735187_styler(feature) {
+            switch(feature.id) {
+                case "0": case "2": case "14": case "19": case "24": case "30": case "31": case "32": case "33": case "36": case "38": case "41": case "45": case "46": case "47": case "49": case "61": case "64": case "65": case "68": case "78": case "85": case "88": case "95": case "108": case "110": case "111": case "113": case "139": case "140": case "179": case "182": case "185": case "192": case "202": case "206": case "211": case "212": case "213": case "220": case "221": case "222": case "229": case "230": case "233": case "235": case "240": case "243": case "249": case "250": case "251": case "257": case "264": case "265": case "274": case "281": case "282": case "287": case "290": case "297": case "298": case "300": case "306": case "347": case "353": case "370": case "381": case "387": case "391": case "399": case "423": case "432": case "441": case "459": case "462": case "464": case "502": case "503": case "509": case "512": case "513": case "514": case "515": case "520": case "521": case "537": case "538": case "563": case "565": case "567": case "569": case "570": case "571": case "580": case "587": case "588": case "594": case "596": case "600": case "602": case "606": case "612": case "620": case "623": case "628": case "629": case "635": case "647": case "648": case "650": case "659": case "661": case "666": case "671": case "676": case "686": case "689": case "694": case "698": case "702": case "705": case "729": case "732": case "735": case "736": case "737": case "741": case "742": case "744": case "745": case "756": case "757": case "779": case "800": case "820": case "823": case "824": case "825": case "826": case "827": case "837": case "839": case "841": case "844": case "847": case "848": case "853": case "863": case "864": case "866": case "869": case "870": case "877": case "878": case "879": case "889": case "890": case "891": case "892": case "905": case "926": case "928": case "929": case "943": case "945": case "953": case "962": case "967": case "971": case "978": case "979": case "980": case "988": case "992": case "993": case "995": case "1000": case "1016": case "1021": case "1024": case "1030": case "1042": case "1043": case "1051": case "1054": case "1061": case "1062": case "1069": case "1073": case "1074": case "1075": case "1079": case "1081": case "1082": case "1084": case "1085": case "1086": case "1089": case "1091": case "1092": case "1093": case "1096": case "1097": case "1098": case "1101": case "1104": case "1105": case "1120": case "1121": case "1123": case "1127": case "1129": case "1135": case "1138": case "1143": case "1149": case "1153": case "1157": case "1159": case "1168": case "1173": case "1182": case "1184": case "1185": case "1189": case "1192": case "1199": case "1204": case "1211": case "1214": case "1227": case "1229": case "1230": case "1232": case "1235": case "1237": case "1238": case "1239": case "1240": case "1243": case "1248": case "1255": case "1266": case "1271": case "1274": case "1277": case "1279": case "1281": case "1284": case "1289": case "1291": case "1298": case "1299": case "1301": case "1310": case "1314": case "1321": case "1323": case "1327": case "1328": case "1334": case "1339": case "1346": case "1347": case "1359": case "1368": case "1370": case "1371": case "1377": case "1384": case "1387": case "1388": case "1400": case "1404": case "1405": case "1408": case "1411": case "1415": case "1416": case "1417": case "1419": case "1421": case "1432": case "1434": case "1435": case "1439": case "1440": case "1442": case "1444": case "1447": case "1449": case "1450": case "1463": case "1469": case "1471": case "1473": case "1474": case "1475": case "1476": case "1479": case "1484": case "1485": case "1489": case "1499": case "1500": case "1506": case "1511": case "1514": case "1515": case "1522": case "1537": case "1545": case "1546": case "1547": case "1548": case "1550": case "1563": case "1567": case "1570": case "1586": case "1588": case "1593": case "1594": case "1595": case "1598": case "1603": case "1609": case "1610": case "1617": case "1619": case "1630": case "1638": case "1652": case "1653": case "1654": case "1656": case "1661": case "1662": case "1663": case "1665": case "1668": case "1669": case "1689": case "1697": case "1701": case "1710": case "1722": case "1723": case "1729": case "1732": case "1742": case "1746": 
+                    return {"color": "#d94801", "fillColor": "#d94801", "fillOpacity": 0.5, "weight": 2};
+                case "1": case "3": case "4": case "11": case "15": case "20": case "21": case "22": case "34": case "35": case "37": case "43": case "48": case "52": case "53": case "59": case "73": case "79": case "82": case "83": case "98": case "102": case "103": case "121": case "122": case "123": case "129": case "130": case "131": case "132": case "135": case "137": case "141": case "144": case "145": case "147": case "152": case "155": case "156": case "161": case "162": case "168": case "180": case "181": case "184": case "193": case "209": case "210": case "215": case "216": case "217": case "225": case "231": case "242": case "254": case "259": case "260": case "269": case "273": case "275": case "283": case "284": case "291": case "302": case "305": case "307": case "308": case "313": case "316": case "318": case "319": case "320": case "324": case "332": case "333": case "334": case "346": case "354": case "356": case "357": case "363": case "368": case "373": case "382": case "383": case "388": case "392": case "400": case "402": case "410": case "412": case "413": case "419": case "424": case "429": case "433": case "434": case "442": case "443": case "444": case "445": case "446": case "454": case "455": case "456": case "457": case "460": case "461": case "474": case "478": case "481": case "488": case "505": case "518": case "519": case "530": case "552": case "556": case "557": case "558": case "566": case "568": case "574": case "579": case "581": case "583": case "584": case "586": case "603": case "614": case "616": case "619": case "621": case "625": case "631": case "634": case "636": case "638": case "641": case "646": case "649": case "655": case "664": case "665": case "672": case "677": case "681": case "693": case "699": case "707": case "710": case "724": case "733": case "734": case "738": case "739": case "740": case "750": case "755": case "782": case "784": case "792": case "797": case "798": case "813": case "814": case "832": case "834": case "838": case "842": case "855": case "856": case "861": case "867": case "871": case "872": case "875": case "876": case "880": case "888": case "895": case "912": case "914": case "915": case "916": case "917": case "918": case "931": case "938": case "944": case "951": case "952": case "970": case "972": case "977": case "983": case "987": case "997": case "1003": case "1009": case "1010": case "1011": case "1012": case "1014": case "1018": case "1019": case "1032": case "1037": case "1052": case "1060": case "1066": case "1072": case "1078": case "1083": case "1095": case "1099": case "1100": case "1109": case "1114": case "1122": case "1124": case "1128": case "1131": case "1132": case "1133": case "1136": case "1145": case "1148": case "1150": case "1165": case "1166": case "1171": case "1175": case "1183": case "1186": case "1200": case "1203": case "1205": case "1217": case "1220": case "1222": case "1223": case "1225": case "1228": case "1231": case "1242": case "1244": case "1246": case "1247": case "1251": case "1254": case "1256": case "1259": case "1263": case "1264": case "1265": case "1283": case "1292": case "1300": case "1306": case "1307": case "1319": case "1320": case "1324": case "1329": case "1335": case "1340": case "1341": case "1344": case "1352": case "1355": case "1356": case "1357": case "1360": case "1373": case "1374": case "1378": case "1380": case "1383": case "1385": case "1394": case "1395": case "1414": case "1420": case "1424": case "1425": case "1438": case "1443": case "1445": case "1458": case "1467": case "1472": case "1483": case "1487": case "1490": case "1491": case "1494": case "1495": case "1496": case "1498": case "1502": case "1503": case "1508": case "1510": case "1517": case "1518": case "1529": case "1531": case "1541": case "1542": case "1553": case "1555": case "1560": case "1561": case "1562": case "1566": case "1569": case "1572": case "1575": case "1590": case "1591": case "1592": case "1600": case "1601": case "1604": case "1605": case "1607": case "1611": case "1613": case "1622": case "1625": case "1640": case "1645": case "1650": case "1655": case "1657": case "1658": case "1659": case "1660": case "1666": case "1673": case "1674": case "1676": case "1683": case "1700": case "1702": case "1707": case "1721": case "1733": case "1734": case "1737": case "1747": 
+                    return {"color": "#fd8d3c", "fillColor": "#fd8d3c", "fillOpacity": 0.5, "weight": 2};
+                case "5": case "6": case "7": case "8": case "10": case "12": case "16": case "18": case "40": case "44": case "51": case "55": case "56": case "57": case "58": case "60": case "63": case "69": case "94": case "96": case "99": case "100": case "101": case "106": case "107": case "118": case "127": case "134": case "142": case "143": case "146": case "148": case "149": case "151": case "153": case "154": case "157": case "163": case "167": case "176": case "178": case "183": case "189": case "195": case "199": case "205": case "223": case "224": case "226": case "227": case "232": case "238": case "239": case "246": case "270": case "276": case "286": case "295": case "296": case "301": case "309": case "310": case "314": case "315": case "321": case "322": case "323": case "327": case "328": case "330": case "331": case "335": case "338": case "339": case "341": case "342": case "343": case "344": case "345": case "348": case "349": case "350": case "351": case "355": case "358": case "359": case "361": case "364": case "365": case "367": case "369": case "371": case "374": case "376": case "377": case "379": case "380": case "384": case "390": case "393": case "401": case "403": case "405": case "407": case "408": case "415": case "416": case "418": case "420": case "421": case "422": case "425": case "427": case "430": case "431": case "436": case "437": case "438": case "448": case "450": case "451": case "452": case "453": case "465": case "472": case "473": case "476": case "482": case "486": case "493": case "494": case "511": case "528": case "531": case "549": case "555": case "575": case "578": case "591": case "611": case "624": case "626": case "632": case "633": case "640": case "642": case "651": case "652": case "653": case "656": case "667": case "668": case "675": case "678": case "679": case "680": case "682": case "684": case "685": case "703": case "706": case "711": case "712": case "725": case "728": case "731": case "747": case "751": case "753": case "754": case "758": case "763": case "768": case "769": case "773": case "774": case "775": case "778": case "780": case "785": case "787": case "789": case "791": case "794": case "795": case "796": case "803": case "806": case "808": case "809": case "811": case "812": case "815": case "816": case "821": case "822": case "828": case "830": case "831": case "836": case "840": case "846": case "849": case "852": case "857": case "858": case "865": case "873": case "881": case "893": case "896": case "897": case "899": case "900": case "902": case "903": case "904": case "908": case "919": case "922": case "930": case "935": case "936": case "940": case "942": case "948": case "950": case "957": case "958": case "960": case "961": case "965": case "966": case "974": case "989": case "991": case "994": case "1005": case "1006": case "1008": case "1025": case "1026": case "1034": case "1035": case "1036": case "1053": case "1055": case "1056": case "1065": case "1067": case "1068": case "1103": case "1112": case "1113": case "1117": case "1119": case "1126": case "1134": case "1137": case "1142": case "1146": case "1154": case "1155": case "1156": case "1172": case "1176": case "1190": case "1213": case "1219": case "1252": case "1272": case "1273": case "1280": case "1297": case "1303": case "1304": case "1308": case "1312": case "1317": case "1326": case "1333": case "1342": case "1349": case "1350": case "1351": case "1358": case "1367": case "1369": case "1390": case "1409": case "1426": case "1427": case "1451": case "1461": case "1480": case "1486": case "1492": case "1493": case "1504": case "1519": case "1524": case "1525": case "1526": case "1528": case "1530": case "1536": case "1539": case "1544": case "1554": case "1558": case "1573": case "1574": case "1577": case "1578": case "1580": case "1581": case "1587": case "1596": case "1599": case "1612": case "1618": case "1623": case "1624": case "1626": case "1628": case "1635": case "1636": case "1637": case "1639": case "1641": case "1642": case "1644": case "1646": case "1651": case "1680": case "1682": case "1687": case "1703": case "1704": case "1705": case "1706": case "1711": case "1712": case "1713": case "1714": case "1717": case "1728": case "1738": case "1740": case "1751": case "1752": case "1754": 
+                    return {"color": "#fdd0a2", "fillColor": "#fdd0a2", "fillOpacity": 0.5, "weight": 2};
+                case "13": case "25": case "26": case "27": case "28": case "29": case "39": case "42": case "50": case "62": case "66": case "67": case "71": case "74": case "75": case "76": case "77": case "80": case "81": case "84": case "87": case "89": case "91": case "97": case "109": case "112": case "125": case "158": case "159": case "160": case "186": case "194": case "203": case "204": case "207": case "208": case "214": case "219": case "234": case "236": case "237": case "241": case "244": case "247": case "248": case "266": case "267": case "271": case "272": case "280": case "289": case "292": case "293": case "299": case "312": case "385": case "386": case "389": case "394": case "395": case "396": case "397": case "398": case "409": case "447": case "449": case "458": case "463": case "466": case "477": case "479": case "506": case "507": case "508": case "510": case "516": case "517": case "539": case "540": case "541": case "542": case "543": case "544": case "545": case "559": case "560": case "562": case "576": case "577": case "585": case "589": case "590": case "592": case "595": case "601": case "604": case "605": case "607": case "613": case "617": case "618": case "627": case "630": case "637": case "639": case "657": case "658": case "660": case "662": case "663": case "670": case "688": case "690": case "691": case "697": case "701": case "704": case "726": case "727": case "730": case "743": case "746": case "770": case "771": case "788": case "799": case "818": case "819": case "845": case "854": case "860": case "862": case "868": case "898": case "913": case "924": case "925": case "927": case "932": case "933": case "934": case "939": case "941": case "946": case "949": case "954": case "955": case "956": case "981": case "982": case "986": case "999": case "1001": case "1002": case "1013": case "1017": case "1020": case "1023": case "1028": case "1031": case "1040": case "1044": case "1045": case "1050": case "1058": case "1063": case "1064": case "1070": case "1071": case "1076": case "1077": case "1087": case "1088": case "1090": case "1094": case "1106": case "1107": case "1108": case "1110": case "1116": case "1118": case "1139": case "1140": case "1141": case "1147": case "1151": case "1152": case "1160": case "1161": case "1162": case "1167": case "1169": case "1174": case "1178": case "1179": case "1180": case "1181": case "1187": case "1188": case "1193": case "1194": case "1195": case "1196": case "1197": case "1198": case "1201": case "1202": case "1207": case "1208": case "1209": case "1210": case "1212": case "1215": case "1218": case "1221": case "1226": case "1233": case "1234": case "1236": case "1241": case "1245": case "1249": case "1250": case "1257": case "1258": case "1260": case "1261": case "1267": case "1268": case "1269": case "1270": case "1276": case "1278": case "1282": case "1285": case "1286": case "1287": case "1288": case "1290": case "1293": case "1294": case "1295": case "1296": case "1302": case "1305": case "1311": case "1313": case "1315": case "1316": case "1318": case "1322": case "1325": case "1330": case "1337": case "1338": case "1343": case "1345": case "1348": case "1353": case "1354": case "1361": case "1362": case "1363": case "1364": case "1365": case "1375": case "1376": case "1381": case "1382": case "1386": case "1391": case "1392": case "1393": case "1397": case "1398": case "1402": case "1406": case "1407": case "1412": case "1413": case "1418": case "1422": case "1428": case "1429": case "1430": case "1431": case "1433": case "1436": case "1437": case "1441": case "1446": case "1448": case "1454": case "1465": case "1466": case "1470": case "1477": case "1481": case "1482": case "1497": case "1501": case "1509": case "1512": case "1513": case "1516": case "1520": case "1521": case "1527": case "1540": case "1549": case "1551": case "1552": case "1557": case "1564": case "1565": case "1571": case "1585": case "1589": case "1597": case "1602": case "1606": case "1608": case "1648": case "1649": case "1664": case "1670": case "1675": case "1677": case "1678": case "1679": case "1684": case "1685": case "1686": case "1688": case "1690": case "1691": case "1692": case "1693": case "1694": case "1695": case "1696": case "1698": case "1699": case "1708": case "1724": case "1726": case "1727": case "1735": case "1736": case "1743": case "1748": case "1749": 
+                    return {"color": "#7f2704", "fillColor": "#7f2704", "fillOpacity": 0.5, "weight": 2};
+                default:
+                    return {"color": "#fff5eb", "fillColor": "#fff5eb", "fillOpacity": 0.5, "weight": 2};
+            }
+        }
+        function geo_json_1e2b7ebe9f2139259b04ebd590735187_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_1e2b7ebe9f2139259b04ebd590735187_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#3388ff",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3388ff",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 2,
+};
+            
+            let style = geo_json_1e2b7ebe9f2139259b04ebd590735187_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_1e2b7ebe9f2139259b04ebd590735187_onEachFeature(feature, layer) {
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_1e2b7ebe9f2139259b04ebd590735187.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_1e2b7ebe9f2139259b04ebd590735187_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_1e2b7ebe9f2139259b04ebd590735187 = L.geoJson(null, {
+                onEachFeature: geo_json_1e2b7ebe9f2139259b04ebd590735187_onEachFeature,
+            
+                style: geo_json_1e2b7ebe9f2139259b04ebd590735187_styler,
+                pointToLayer: geo_json_1e2b7ebe9f2139259b04ebd590735187_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_1e2b7ebe9f2139259b04ebd590735187_add (data) {
+            geo_json_1e2b7ebe9f2139259b04ebd590735187
+                .addData(data);
+        }
+            geo_json_1e2b7ebe9f2139259b04ebd590735187_add(window.ENVS117_DATA.dataset_5);
+
+        
+    
+    geo_json_1e2b7ebe9f2139259b04ebd590735187.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["GEOID", "bachelor_plus_pct", "stations_per_10k"];
+    let aliases = ["GEOID", "bachelor_plus_pct", "stations_per_10k"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+    var color_map_45512e4da8152b04fced4cb81aa4604a = {};
+
+    
+    color_map_45512e4da8152b04fced4cb81aa4604a.color = d3.scale.threshold()
+              .domain([0.0, 0.19427649866796412, 0.38855299733592824, 0.5828294960038924, 0.7771059946718565, 0.9713824933398206, 1.1656589920077849, 1.359935490675749, 1.554211989343713, 1.7484884880116771, 1.9427649866796413, 2.137041485347605, 2.3313179840155698, 2.525594482683534, 2.719870981351498, 2.9141474800194618, 3.108423978687426, 3.30270047735539, 3.4969769760233542, 3.6912534746913184, 3.8855299733592825, 4.079806472027247, 4.27408297069521, 4.4683594693631745, 4.6626359680311396, 4.856912466699104, 5.051188965367068, 5.245465464035032, 5.439741962702996, 5.634018461370959, 5.8282949600389236, 6.022571458706888, 6.216847957374852, 6.411124456042816, 6.60540095471078, 6.799677453378744, 6.9939539520467084, 7.188230450714673, 7.382506949382637, 7.576783448050601, 7.771059946718565, 7.965336445386529, 8.159612944054494, 8.353889442722458, 8.54816594139042, 8.742442440058387, 8.936718938726349, 9.130995437394313, 9.325271936062279, 9.519548434730241, 9.713824933398207, 9.90810143206617, 10.102377930734136, 10.296654429402098, 10.490930928070064, 10.685207426738026, 10.879483925405992, 11.073760424073955, 11.268036922741919, 11.462313421409883, 11.656589920077847, 11.850866418745811, 12.045142917413775, 12.23941941608174, 12.433695914749704, 12.62797241341767, 12.822248912085632, 13.016525410753598, 13.21080190942156, 13.405078408089526, 13.599354906757489, 13.793631405425453, 13.987907904093417, 14.182184402761381, 14.376460901429345, 14.57073740009731, 14.765013898765273, 14.959290397433238, 15.153566896101202, 15.347843394769166, 15.54211989343713, 15.736396392105094, 15.930672890773058, 16.12494938944102, 16.31922588810899, 16.513502386776953, 16.707778885444917, 16.902055384112877, 17.09633188278084, 17.29060838144881, 17.484884880116773, 17.679161378784734, 17.873437877452698, 18.067714376120666, 18.261990874788626, 18.45626737345659, 18.650543872124558, 18.844820370792522, 19.039096869460483, 19.233373368128447, 19.427649866796415, 19.62192636546438, 19.81620286413234, 20.010479362800304, 20.20475586146827, 20.399032360136232, 20.593308858804196, 20.78758535747216, 20.981861856140128, 21.17613835480809, 21.370414853476053, 21.564691352144017, 21.758967850811985, 21.953244349479945, 22.14752084814791, 22.341797346815877, 22.536073845483838, 22.730350344151802, 22.924626842819766, 23.118903341487734, 23.313179840155694, 23.50745633882366, 23.701732837491623, 23.89600933615959, 24.09028583482755, 24.284562333495515, 24.47883883216348, 24.673115330831447, 24.867391829499407, 25.06166832816737, 25.25594482683534, 25.4502213255033, 25.644497824171264, 25.838774322839228, 26.033050821507196, 26.227327320175156, 26.42160381884312, 26.615880317511085, 26.810156816179052, 27.004433314847013, 27.198709813514977, 27.39298631218294, 27.587262810850905, 27.78153930951887, 27.975815808186834, 28.1700923068548, 28.364368805522762, 28.558645304190726, 28.75292180285869, 28.947198301526658, 29.14147480019462, 29.335751298862583, 29.530027797530547, 29.72430429619851, 29.918580794866475, 30.11285729353444, 30.307133792202404, 30.501410290870368, 30.695686789538332, 30.889963288206296, 31.08423978687426, 31.278516285542224, 31.47279278421019, 31.667069282878153, 31.861345781546117, 32.05562228021408, 32.24989877888204, 32.44417527755001, 32.63845177621798, 32.83272827488594, 33.027004773553905, 33.221281272221866, 33.41555777088983, 33.609834269557794, 33.804110768225755, 33.99838726689372, 34.19266376556168, 34.38694026422965, 34.58121676289762, 34.77549326156558, 34.96976976023355, 35.16404625890151, 35.35832275756947, 35.552599256237436, 35.746875754905396, 35.941152253573364, 36.13542875224133, 36.32970525090929, 36.52398174957725, 36.71825824824522, 36.91253474691318, 37.10681124558115, 37.301087744249116, 37.49536424291708, 37.689640741585045, 37.883917240253005, 38.078193738920966, 38.272470237588934, 38.466746736256894, 38.661023234924855, 38.85529973359283, 39.04957623226079, 39.24385273092876, 39.43812922959672, 39.63240572826468, 39.82668222693265, 40.02095872560061, 40.21523522426857, 40.40951172293654, 40.6037882216045, 40.798064720272464, 40.99234121894043, 41.18661771760839, 41.38089421627636, 41.57517071494432, 41.76944721361229, 41.963723712280256, 42.15800021094822, 42.35227670961618, 42.546553208284145, 42.740829706952105, 42.935106205620066, 43.129382704288034, 43.323659202956, 43.51793570162397, 43.71221220029193, 43.90648869895989, 44.10076519762786, 44.29504169629582, 44.48931819496378, 44.683594693631754, 44.877871192299715, 45.072147690967675, 45.26642418963564, 45.460700688303604, 45.65497718697157, 45.84925368563953, 46.04353018430749, 46.23780668297547, 46.43208318164343, 46.62635968031139, 46.820636178979356, 47.01491267764732, 47.20918917631528, 47.403465674983245, 47.59774217365121, 47.79201867231918, 47.98629517098714, 48.1805716696551, 48.37484816832307, 48.56912466699103, 48.76340116565899, 48.95767766432696, 49.151954162994926, 49.346230661662894, 49.540507160330854, 49.734783658998815, 49.92906015766678, 50.12333665633474, 50.317613155002704, 50.51188965367068, 50.70616615233864, 50.9004426510066, 51.09471914967457, 51.28899564834253, 51.483272147010496, 51.677548645678456, 51.87182514434642, 52.06610164301439, 52.26037814168235, 52.45465464035031, 52.64893113901828, 52.84320763768624, 53.0374841363542, 53.23176063502217, 53.42603713369014, 53.620313632358105, 53.814590131026065, 54.008866629694026, 54.203143128361994, 54.397419627029954, 54.591696125697915, 54.78597262436588, 54.98024912303385, 55.17452562170181, 55.36880212036978, 55.56307861903774, 55.75735511770571, 55.95163161637367, 56.14590811504163, 56.3401846137096, 56.53446111237756, 56.728737611045524, 56.92301410971349, 57.11729060838145, 57.31156710704941, 57.50584360571738, 57.70012010438534, 57.894396603053316, 58.08867310172128, 58.28294960038924, 58.477226099057205, 58.671502597725166, 58.865779096393126, 59.060055595061094, 59.25433209372906, 59.44860859239702, 59.64288509106499, 59.83716158973295, 60.03143808840092, 60.22571458706888, 60.41999108573684, 60.61426758440481, 60.808544083072775, 61.002820581740735, 61.1970970804087, 61.391373579076664, 61.585650077744624, 61.77992657641259, 61.97420307508055, 62.16847957374852, 62.36275607241649, 62.55703257108445, 62.751309069752416, 62.94558556842038, 63.13986206708834, 63.334138565756305, 63.528415064424266, 63.72269156309223, 63.9169680617602, 64.11124456042816, 64.30552105909612, 64.49979755776408, 64.69407405643206, 64.88835055510002, 65.08262705376798, 65.27690355243595, 65.47118005110391, 65.66545654977187, 65.85973304843984, 66.05400954710781, 66.24828604577577, 66.44256254444373, 66.63683904311169, 66.83111554177967, 67.02539204044761, 67.21966853911559, 67.41394503778356, 67.60822153645151, 67.80249803511948, 67.99677453378744, 68.1910510324554, 68.38532753112337, 68.57960402979134, 68.7738805284593, 68.96815702712726, 69.16243352579524, 69.3567100244632, 69.55098652313116, 69.74526302179912, 69.9395395204671, 70.13381601913504, 70.32809251780301, 70.52236901647099, 70.71664551513894, 70.91092201380691, 71.10519851247487, 71.29947501114283, 71.49375150981079, 71.68802800847877, 71.88230450714673, 72.07658100581469, 72.27085750448266, 72.46513400315061, 72.65941050181858, 72.85368700048654, 73.0479634991545, 73.24223999782248, 73.43651649649044, 73.63079299515842, 73.82506949382636, 74.01934599249434, 74.2136224911623, 74.40789898983026, 74.60217548849823, 74.7964519871662, 74.99072848583415, 75.18500498450211, 75.37928148317009, 75.57355798183804, 75.76783448050601, 75.96211097917397, 76.15638747784193, 76.3506639765099, 76.54494047517787, 76.73921697384583, 76.93349347251379, 77.12776997118176, 77.32204646984971, 77.51632296851768, 77.71059946718566, 77.90487596585362, 78.09915246452158, 78.29342896318954, 78.48770546185752, 78.68198196052546, 78.87625845919344, 79.07053495786141, 79.26481145652936, 79.45908795519733, 79.6533644538653, 79.84764095253325, 80.04191745120121, 80.23619394986919, 80.43047044853714, 80.62474694720511, 80.81902344587309, 81.01329994454103, 81.207576443209, 81.40185294187697, 81.59612944054493, 81.79040593921289, 81.98468243788086, 82.17895893654884, 82.37323543521678, 82.56751193388476, 82.76178843255272, 82.95606493122068, 83.15034142988864, 83.34461792855662, 83.53889442722458, 83.73317092589254, 83.92744742456051, 84.12172392322846, 84.31600042189643, 84.5102769205644, 84.70455341923235, 84.89882991790033, 85.09310641656829, 85.28738291523625, 85.48165941390421, 85.67593591257219, 85.87021241124013, 86.0644889099081, 86.25876540857607, 86.45304190724404, 86.647318405912, 86.84159490457996, 87.03587140324794, 87.23014790191588, 87.42442440058386, 87.61870089925182, 87.81297739791978, 88.00725389658776, 88.20153039525572, 88.39580689392368, 88.59008339259164, 88.78435989125961, 88.97863638992756, 89.17291288859553, 89.36718938726351, 89.56146588593145, 89.75574238459943, 89.95001888326739, 90.14429538193535, 90.33857188060331, 90.53284837927129, 90.72712487793926, 90.92140137660721, 91.11567787527518, 91.30995437394314, 91.5042308726111, 91.69850737127906, 91.89278386994704, 92.08706036861498, 92.28133686728296, 92.47561336595093, 92.66988986461888, 92.86416636328686, 93.05844286195482, 93.25271936062278, 93.44699585929074, 93.64127235795871, 93.83554885662667, 94.02982535529463, 94.22410185396261, 94.41837835263055, 94.61265485129853, 94.80693134996649, 95.00120784863446, 95.19548434730243, 95.38976084597039, 95.58403734463836, 95.77831384330631, 95.97259034197428, 96.16686684064224, 96.3611433393102, 96.55541983797818, 96.74969633664614, 96.9439728353141])
+              .range(['#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fff5ebff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fdd0a2ff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#d94801ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff', '#7f2704ff']);
+    
+
+    color_map_45512e4da8152b04fced4cb81aa4604a.x = d3.scale.linear()
+              .domain([0.0, 96.9439728353141])
+              .range([0, 450 - 50]);
+
+    color_map_45512e4da8152b04fced4cb81aa4604a.legend = L.control({position: 'topright'});
+    color_map_45512e4da8152b04fced4cb81aa4604a.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_45512e4da8152b04fced4cb81aa4604a.legend.addTo(map_ac0ec0e6dc899512c8695d67ba0da9ca);
+
+    color_map_45512e4da8152b04fced4cb81aa4604a.xAxis = d3.svg.axis()
+        .scale(color_map_45512e4da8152b04fced4cb81aa4604a.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 29.314093694406008, 45.15001456452083, 58.957926999164116, 73.22738386308069, 96.9439728353141]);
+
+    color_map_45512e4da8152b04fced4cb81aa4604a.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_45512e4da8152b04fced4cb81aa4604a.g = color_map_45512e4da8152b04fced4cb81aa4604a.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_45512e4da8152b04fced4cb81aa4604a.g.selectAll("rect")
+        .data(color_map_45512e4da8152b04fced4cb81aa4604a.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_45512e4da8152b04fced4cb81aa4604a.x(color_map_45512e4da8152b04fced4cb81aa4604a.color.domain()[i - 1]) : color_map_45512e4da8152b04fced4cb81aa4604a.x.range()[0],
+            x1: i < color_map_45512e4da8152b04fced4cb81aa4604a.color.domain().length ? color_map_45512e4da8152b04fced4cb81aa4604a.x(color_map_45512e4da8152b04fced4cb81aa4604a.color.domain()[i]) : color_map_45512e4da8152b04fced4cb81aa4604a.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_45512e4da8152b04fced4cb81aa4604a.g.call(color_map_45512e4da8152b04fced4cb81aa4604a.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("bachelor_plus_pct");
+    
+        function geo_json_76b4dfba14d463b19dfeb2050d754992_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "royalblue", "fillColor": "royalblue", "fillOpacity": 0.5, "weight": 2};
+            }
+        }
+        function geo_json_76b4dfba14d463b19dfeb2050d754992_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_76b4dfba14d463b19dfeb2050d754992_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#3388ff",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3388ff",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 2,
+};
+            
+            let style = geo_json_76b4dfba14d463b19dfeb2050d754992_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_76b4dfba14d463b19dfeb2050d754992_onEachFeature(feature, layer) {
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_76b4dfba14d463b19dfeb2050d754992.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_76b4dfba14d463b19dfeb2050d754992_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_76b4dfba14d463b19dfeb2050d754992 = L.geoJson(null, {
+                onEachFeature: geo_json_76b4dfba14d463b19dfeb2050d754992_onEachFeature,
+            
+                style: geo_json_76b4dfba14d463b19dfeb2050d754992_styler,
+                pointToLayer: geo_json_76b4dfba14d463b19dfeb2050d754992_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_76b4dfba14d463b19dfeb2050d754992_add (data) {
+            geo_json_76b4dfba14d463b19dfeb2050d754992
+                .addData(data);
+        }
+            geo_json_76b4dfba14d463b19dfeb2050d754992_add(window.ENVS117_DATA.dataset_2);
+
+        
+    
+    geo_json_76b4dfba14d463b19dfeb2050d754992.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["X", "Y", "OBJECTID", "Latitude", "Longitude", "ID", "City", "ZIP", "L1_evse", "L2_evse", "DCFC", "Charger_Type", "index_right", "GEOID"];
+    let aliases = ["X", "Y", "OBJECTID", "Latitude", "Longitude", "ID", "City", "ZIP", "L1_evse", "L2_evse", "DCFC", "Charger_Type", "index_right", "GEOID"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            var layer_control_927e7e00c613c2bda393ce4edbf7f7ba_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_0905c36cb2cee29030d01b854a840fc4,
+                },
+                overlays :  {
+                    "Median Household Income ($)" : geo_json_22341d6a59155ed08e40bfe03f56f422,
+                    "Renter Share (%)" : geo_json_ebc3a3042a893a78c7ef1a4163b2555d,
+                    "Bachelor\u0027s Degree or Higher (%)" : geo_json_1e2b7ebe9f2139259b04ebd590735187,
+                    "Charging Station Locations" : geo_json_76b4dfba14d463b19dfeb2050d754992,
+                },
+            };
+            let layer_control_927e7e00c613c2bda393ce4edbf7f7ba = L.control.layers(
+                layer_control_927e7e00c613c2bda393ce4edbf7f7ba_layers.base_layers,
+                layer_control_927e7e00c613c2bda393ce4edbf7f7ba_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_ac0ec0e6dc899512c8695d67ba0da9ca);
+
+        
+</script>
+</html>
